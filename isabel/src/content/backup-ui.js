@@ -1,4 +1,4 @@
-import {exportArchive,importArchive} from './src-storage-backup.js';
+import {exportArchive,importArchive} from '../storage/backup.js';
 const status=document.getElementById('archiveStatus');
 document.getElementById('archiveExport').onclick=async()=>{
   try{

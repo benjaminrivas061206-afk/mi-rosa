@@ -1,11 +1,36 @@
-import {openDB,getAll,put} from './src-storage-memories.js';
-import {openCollection,list,saveItem} from './src-storage-collection.js';
-import {matches} from './src-storage-matches.js';
-import {getDedication,saveDedication} from './src-content-dedication.js';
-import {getShared} from './src-shared-runtime.js';
-import {getOriginalContent,saveOriginalContent} from './src-content-original-content.js';
+import {openDB,getAll,put} from './memories.js';
+import {openCollection,list,saveItem} from './collection.js';
+import {matches} from './matches.js';
+import {getDedication,saveDedication} from '../content/dedication.js';
+import {getShared} from '../shared/runtime.js';
+import {getOriginalContent,saveOriginalContent} from '../content/original-content.js';
 const personal=['memories','rules','aiMemories'];
 const collection=['books','songs'];
+const worldStorage={places:'mi-rosa-isabel-custom-places-v1',willow:'mi-rosa-isabel-daily-willow-v1',diary:'mi-rosa-isabel-diary-v1'};
+function localValue(key,fallback){try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}}
+async function exportWorld(){
+  const backend=getShared(),read=async id=>(await backend.read('settings',id))?.state?.value;
+  return {
+    places:backend?await read('custom-world-places'):localValue(worldStorage.places,[]),
+    willow:backend?await read('daily-willow'):localValue(worldStorage.willow,{}),
+    diary:backend?await read('isabel-diary'):localValue(worldStorage.diary,[]),
+    timeMode:localStorage.getItem('mi-rosa-time-mode')||'midday'
+  };
+}
+async function importWorld(world){
+  if(!world||typeof world!=='object')return;
+  const backend=getShared(),values=[
+    ['custom-world-places',worldStorage.places,world.places,[]],
+    ['daily-willow',worldStorage.willow,world.willow,{}],
+    ['isabel-diary',worldStorage.diary,world.diary,[]]
+  ];
+  for(const [id,key,value,fallback] of values){
+    const clean=value??fallback;
+    if(backend)await backend.put('settings',{id,value:clean});
+    else localStorage.setItem(key,JSON.stringify(clean));
+  }
+  if(['day','midday','night'].includes(world.timeMode))localStorage.setItem('mi-rosa-time-mode',world.timeMode);
+}
 async function ready(){await Promise.all([openDB(),openCollection()])}
 async function encode(value){
   if(value instanceof Blob){
@@ -48,7 +73,7 @@ export async function exportArchive(){
       if(record)stores.matches.push({id,game:id,state:record.state});
     }
   }else stores.matches=await matches.list();
-  return {app:'MI_ROSA_WEB',version:1,exportedAt:new Date().toISOString(),dedication:getDedication(),originalContent:getOriginalContent(),stores:await encode(stores)};
+  return {app:'MI_ROSA_WEB',version:1,exportedAt:new Date().toISOString(),dedication:getDedication(),originalContent:getOriginalContent(),world:await exportWorld(),stores:await encode(stores)};
 }
 export async function importArchive(archive){
   if(archive?.app!=='MI_ROSA_WEB'||archive.version!==1||!archive.stores)throw Error('Formato desconocido');
@@ -72,4 +97,5 @@ export async function importArchive(archive){
     await saveDedication(archive.dedication);window.dispatchEvent(new Event('mirosa-dedication'));
   }
   if(archive.originalContent)await saveOriginalContent(archive.originalContent);
+  if(archive.world)await importWorld(archive.world);
 }

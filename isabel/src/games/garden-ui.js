@@ -1,5 +1,5 @@
 
-import {GARDEN_FLOWERS} from './src-content-seeds.js';
+import {GARDEN_FLOWERS} from '../content/seeds.js';
 
 (()=>{
  const $=id=>document.getElementById(id);

@@ -76,6 +76,14 @@ export const ROSES=[
     "icon": "🌹",
     "title": "Un deseo amable",
     "text": "Ojalá encuentres aquí una canción, una historia o un momento agradable. Puedes volver cuando te apetezca; el jardín no espera respuesta."
+  },
+  {
+    "id": "r10",
+    "x": 52,
+    "y": 50,
+    "icon": "🌹",
+    "title": "Lo que fue, fue",
+    "text": "Lo que fue, fue y lo que será, será.\nLa rosa no pregunta al tiempo:\nabre despacio sus pétalos\nbajo un cielo que cambia.\n\nHoy basta el patio, una nota\ny el cariño con que hice este jardín."
   }
 ];
 export const LETTER=[
@@ -270,6 +278,90 @@ export const STARTER_BOOKS=[
     "title": "Página en blanco",
     "author": "Poema original",
     "text": "Papel abierto, luz tibia,\nuna palabra o ninguna.\nEl día cabe en silencio\ncomo la luna en la fuente."
+  },
+  {
+    "id": "p9",
+    "kind": "poema",
+    "title": "Lo que fue, fue",
+    "author": "Poema original",
+    "text": "Lo que fue, fue y lo que será, será.\nLa rosa no pregunta al tiempo:\nabre despacio sus pétalos\nbajo un cielo que cambia.\n\nHoy basta el patio, una nota\ny el cariño con que hice este jardín."
+  },
+  {
+    "id": "p10",
+    "kind": "poema",
+    "title": "La rosa que no hace ruido",
+    "author": "Poema original",
+    "text": "Crece junto a la piedra,\nsin llamar a nadie.\nCuando abre su color,\nel patio la descubre.\n\nHay bellezas tranquilas\nque no necesitan anunciarse."
+  },
+  {
+    "id": "p11",
+    "kind": "poema",
+    "title": "Un lugar para la música",
+    "author": "Poema original",
+    "text": "Una nota cruza el puente,\notra se queda en la fuente.\nEl aire las reúne\nsin pedirles explicación.\n\nLa música encuentra su sitio\ndonde alguien quiera escuchar."
+  },
+  {
+    "id": "p12",
+    "kind": "poema",
+    "title": "Bajo el sauce",
+    "author": "Poema original",
+    "text": "La rama peina la tarde,\nla sombra toca el agua.\nEl sauce guarda un silencio\nhecho de hojas livianas.\n\nSentarse bajo sus ramas\ntambién es una manera de viajar."
+  },
+  {
+    "id": "p13",
+    "kind": "poema",
+    "title": "Ventana del castillo",
+    "author": "Poema original",
+    "text": "En la ventana de piedra\nse detiene una nube.\nAbajo, un camino espera\nsin saber quién lo cruza.\n\nEl castillo mira el mundo\ny deja abierta su puerta."
+  },
+  {
+    "id": "p14",
+    "kind": "poema",
+    "title": "Taza junto a la ventana",
+    "author": "Poema original",
+    "text": "Una taza guarda el calor\ndel pequeño mediodía.\nLa luz descansa en la mesa,\nel reloj baja la voz.\n\nHay tardes que se sienten completas\ncon muy pocas cosas."
+  },
+  {
+    "id": "p15",
+    "kind": "poema",
+    "title": "Lluvia en el patio",
+    "author": "Poema original",
+    "text": "La lluvia escribe puntitos\nen las losas del jardín.\nLas hojas levantan el rostro,\nla fuente vuelve a reír.\n\nCuando escampa, cada rosa\ntiene un cielo para sí."
+  },
+  {
+    "id": "p16",
+    "kind": "poema",
+    "title": "Mapa de bolsillo",
+    "author": "Poema original",
+    "text": "Doblé el mapa despacio\ny guardé un rincón vacío.\nNo marca dónde termina,\nsolo invita a comenzar.\n\nCada paso puede dibujar\nun camino distinto."
+  },
+  {
+    "id": "p17",
+    "kind": "poema",
+    "title": "Una historia pequeña",
+    "author": "Poema original",
+    "text": "Un mapache abre un libro,\nun gato cuida la entrada.\nEntre ambos pasa el viento\ncon olor a tierra mojada.\n\nEl cuento empieza sencillo\ny se queda en la mirada."
+  },
+  {
+    "id": "p18",
+    "kind": "poema",
+    "title": "El color de la tarde",
+    "author": "Poema original",
+    "text": "La tarde mezcla sus tonos:\nverde, rosa y barro claro.\nEl castillo guarda el eco\nde un paseo sin apuro.\n\nEn el jardín, cada color\ntiene su propio descanso."
+  },
+  {
+    "id": "p19",
+    "kind": "poema",
+    "title": "Una página para Isabel",
+    "author": "Poema original",
+    "text": "Isabel, esta página\nno tiene que decir nada.\nPuede guardar una idea,\nun dibujo o la mañana.\n\nTambién puede quedar quieta,\ncomo una puerta entornada."
+  },
+  {
+    "id": "p20",
+    "kind": "poema",
+    "title": "Jardín a tu manera",
+    "author": "Poema original",
+    "text": "Mueve una flor, cambia el camino,\npon una canción junto al muro.\nHaz de este patio tu mundo\no déjalo en paz por un rato.\n\nEl jardín sigue siendo jardín\nde cualquier modo que lo mires."
   }
 ];
 export const GARDEN_FLOWERS=[
@@ -319,45 +411,4 @@ export const GARDEN_FLOWERS=[
     "careMessage": "El jazmín florece sin prisa cuando el patio queda en calma."
   }
 ];
-export const EXTRA_NOTES=[
-  {
-    "title": "Una risa compartida",
-    "text": "Me gusta recordar las risas que aparecen en medio de una conversación. Puedes guardar aquí la que tú quieras recordar.",
-    "place": "rosal"
-  },
-  {
-    "title": "La charla de la mesa",
-    "text": "A veces una conversación y algo sencillo para compartir bastan para dar forma a una tarde. Lo cotidiano también puede quedarse en la memoria.",
-    "place": "sendero"
-  },
-  {
-    "title": "Música sin lista elegida",
-    "text": "Sé que te gusta escuchar música. El espacio para tus canciones queda abierto, sin poner una lista que no hayas escogido.",
-    "place": "biblioteca"
-  },
-  {
-    "title": "Una impresión cariñosa",
-    "text": "A mí me gusta la firmeza y la ternura que descubro en ti. Esta nota comparte una mirada mía, sin pretender definirte.",
-    "place": "rosal"
-  },
-  {
-    "title": "Un momento de calma",
-    "text": "La fuente y los rosales ofrecen un rincón para detenerse un momento, seguir el camino o volver otro día.",
-    "place": "fuente"
-  },
-  {
-    "title": "Un gesto pequeño",
-    "text": "En mis recuerdos caben conversaciones y detalles cotidianos. Cualquiera puede quedarse aquí sin necesitar una fecha especial.",
-    "place": "sendero"
-  },
-  {
-    "title": "Un deseo amable",
-    "text": "Ojalá el día te regale una canción agradable, una historia interesante o un rato tranquilo.",
-    "place": "fuente"
-  },
-  {
-    "title": "Una página libre",
-    "text": "Este espacio puede quedarse vacío o recibir una idea cuando quieras.",
-    "place": "biblioteca"
-  }
-];
+export const SPECIAL_ROSE_POEM="Lo que fue, fue y lo que será, será.\nLa rosa no pregunta al tiempo:\nabre despacio sus pétalos\nbajo un cielo que cambia.\n\nHoy basta el patio, una nota\ny el cariño con que hice este jardín.";

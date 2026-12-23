@@ -1,0 +1,62 @@
+.garden-tools{display:grid;gap:16px;margin:18px auto 0;max-width:980px}
+.garden-tools>#cycleTime{justify-self:center;min-height:44px}
+.rose-toolbar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid var(--palette-olive);border-radius:16px;background:rgba(var(--palette-earth-rgb),.88)}
+.rose-toolbar>span{font-weight:700;color:var(--palette-kelp)}
+.rose-pager{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;color:var(--palette-kelp)}
+.rose-pager button:disabled{opacity:.45;cursor:not-allowed}
+.willow-card{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px;border:1px solid var(--palette-olive);border-radius:18px;background:linear-gradient(135deg,rgba(var(--palette-earth-rgb),.97),rgba(var(--palette-earth-rgb),.8));box-shadow:var(--shadow)}
+.willow-card .kicker{margin:0;color:var(--palette-rose);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.willow-card h3{margin:4px 0 8px;color:var(--palette-kelp);font:600 1.5rem var(--old)}
+.willow-card p{margin:5px 0;color:var(--palette-kelp);line-height:1.6}
+.willow-card small{display:block;margin-top:9px;color:var(--palette-olive);line-height:1.5}
+.willow-note{font-style:italic}
+.willow-art{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 25%,var(--palette-earth),var(--palette-olive));font-size:3.2rem;box-shadow:inset 0 0 0 5px rgba(var(--palette-earth-rgb),.45)}
+.garden-stage{min-height:clamp(480px,70vh,760px)}
+.garden-stage:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;transition:background .6s ease,opacity .6s ease}
+body[data-garden-time="day"] .garden-stage:after{background:linear-gradient(180deg,rgba(255,244,211,.08),rgba(255,244,211,.02))}
+body[data-garden-time="midday"] .garden-stage:after{background:radial-gradient(ellipse at 78% 10%,rgba(255,249,208,.24),transparent 44%)}
+body[data-garden-time="night"] .garden-stage:after{background:linear-gradient(180deg,rgba(40,47,69,.48),rgba(35,42,58,.38));mix-blend-mode:multiply}
+.garden-stage .garden-depth,.garden-stage .garden-fence,.garden-stage .willow-scene{pointer-events:none}
+.garden-stage .willow-scene{transform-box:fill-box;transform-origin:50% 100%;animation:willowSway 8s ease-in-out infinite}
+.garden-stage .willow-scene.willow-resting{opacity:.24;filter:saturate(.2)}
+.rose-hotspots{z-index:2}
+.garden-label,.garden-caption{z-index:3}
+@keyframes willowSway{0%,100%{translate:0 0;rotate:-1deg}50%{translate:2px 0;rotate:1deg}}
+.place-tools{display:grid;justify-items:center;gap:7px;margin:12px auto;max-width:560px}
+.place-form{display:grid;grid-template-columns:1fr 110px;gap:10px;width:100%;padding:16px;border:1px solid var(--palette-olive);border-radius:16px;background:var(--palette-earth)}
+.place-form[hidden]{display:none}
+.place-form label:first-child,.place-form label:nth-child(3),.place-form>div{grid-column:1/-1}
+.place-form textarea{min-height:90px}
+.place-form>div{display:flex;gap:8px;flex-wrap:wrap}
+.place-tools>p{margin:0;color:var(--palette-kelp)}
+.custom-places{position:absolute;inset:0;z-index:2;pointer-events:none}
+.custom-world-place{pointer-events:auto}
+.piano-card{max-width:780px;margin:auto;text-align:center;padding:26px}
+.piano-card h3{font:600 1.8rem var(--old);color:var(--palette-kelp)}
+.piano-card p{color:var(--palette-kelp);line-height:1.6}
+.piano-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.diary-wrap{max-width:820px;margin:auto}
+.diary-cover{position:relative;display:grid;justify-items:center;gap:9px;width:min(100%,540px);min-height:310px;margin:auto;padding:35px 24px;border:3px solid var(--palette-earth);border-radius:9px 20px 20px 9px;background:radial-gradient(ellipse at 25% 20%,var(--palette-rose),var(--palette-burgundy) 70%);color:var(--palette-earth);box-shadow:12px 14px 0 rgba(var(--palette-kelp-rgb),.2),inset 0 0 0 8px rgba(var(--palette-burgundy-rgb),.35),inset 0 0 0 10px var(--palette-olive);font-family:var(--old);cursor:pointer;transition:transform .22s ease,box-shadow .22s ease}
+.diary-cover:hover{transform:translateY(-3px) rotate(-.5deg);box-shadow:15px 18px 0 rgba(var(--palette-kelp-rgb),.19),inset 0 0 0 8px rgba(var(--palette-burgundy-rgb),.35),inset 0 0 0 10px var(--palette-olive)}
+.diary-emblem{display:grid;place-items:center;width:62px;height:62px;border:1px solid var(--palette-earth);border-radius:50%;font-size:2rem}
+.diary-cover-title{font-size:clamp(2.2rem,6vw,3.2rem);text-shadow:0 2px 5px rgba(var(--palette-burgundy-rgb),.4)}
+.diary-cover-subtitle{font-size:1.1rem;font-style:italic}
+.diary-open-hint{margin-top:18px;color:var(--palette-earth);font: .82rem var(--sans)}
+.diary-pages{padding:clamp(18px,4vw,36px);border:1px solid var(--palette-olive);border-radius:8px;background:linear-gradient(90deg,rgba(var(--palette-olive-rgb),.15),var(--palette-earth) 5%,var(--palette-earth));box-shadow:var(--shadow)}
+.diary-pages[hidden]{display:none}
+.diary-page-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.diary-page-head h3{font:600 1.8rem var(--old);color:var(--palette-kelp)}
+.diary-form{display:grid;gap:12px;margin:12px 0 18px}
+.diary-form textarea{min-height:145px}
+.diary-entries{display:grid;gap:12px;margin:18px 0}
+.diary-entry{padding:16px;border:1px solid rgba(var(--palette-olive-rgb),.5);border-radius:12px;background:rgba(255,255,255,.23)}
+.diary-entry h4{margin:0 0 4px;color:var(--palette-burgundy);font:600 1.25rem var(--old)}
+.diary-entry small,.diary-privacy{color:var(--palette-olive)}
+.diary-entry p{line-height:1.7;color:var(--palette-kelp)}
+.diary-empty{color:var(--palette-olive);font-style:italic}
+.diary-privacy{display:block;margin-top:12px;line-height:1.55}
+.petal-rain{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.falling-petal{position:absolute;top:-28px;color:var(--palette-rose);filter:drop-shadow(0 2px 2px rgba(var(--palette-burgundy-rgb),.2));animation:petalFall var(--fall-duration,7s) ease-in forwards}
+@keyframes petalFall{0%{opacity:0;transform:translate3d(0,-4vh,0) rotate(0)}12%{opacity:.8}78%{opacity:.7}100%{opacity:0;transform:translate3d(var(--fall-drift,30px),108vh,0) rotate(var(--fall-spin,360deg))}}
+@media(max-width:680px){.willow-card{grid-template-columns:65px 1fr;padding:14px;gap:12px}.willow-art{width:60px;height:60px;font-size:2.4rem}.willow-card>button{grid-column:1/-1;width:100%}.place-form{grid-template-columns:1fr 84px}.rose-toolbar{gap:8px}.rose-pager{width:100%}.diary-cover{min-height:270px}}
+@media(prefers-reduced-motion:reduce){.garden-stage:after,.garden-stage .willow-scene,.diary-cover,.falling-petal{animation:none!important;transition:none!important}.petal-rain{display:none}}

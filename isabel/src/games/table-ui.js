@@ -1,7 +1,7 @@
-import {deck,shuffle,tarot,signs,initialDomino,sides,playDomino,drawOrPass} from './src-games-table.js';
-import {addSaveControls} from './src-games-save-controls.js';
-import {gameSync} from './src-shared-game-sync.js';
-import {getShared} from './src-shared-runtime.js';
+import {deck,shuffle,tarot,signs,initialDomino,sides,playDomino,drawOrPass} from './table.js';
+import {addSaveControls} from './save-controls.js';
+import {gameSync} from '../shared/game-sync.js';
+import {getShared} from '../shared/runtime.js';
 const by=id=>document.getElementById(id);
 function tile(label,cls='game-tile'){
   const e=document.createElement('span');e.className=cls;e.textContent=label;return e;

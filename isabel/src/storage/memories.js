@@ -1,4 +1,4 @@
-import {getShared} from './src-shared-runtime.js';
+import {getShared} from '../shared/runtime.js';
 export let db;
 export function openDB(){if(getShared())return Promise.resolve();return new Promise((resolve,reject)=>{const req=indexedDB.open('MiRosaIsabelLocalMemories',1);req.onupgradeneeded=()=>{const d=req.result;for(const name of ['memories','rules','aiMemories'])if(!d.objectStoreNames.contains(name))d.createObjectStore(name,{keyPath:'id'});};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
 function store(name,mode='readonly'){return db.transaction(name,mode).objectStore(name)}

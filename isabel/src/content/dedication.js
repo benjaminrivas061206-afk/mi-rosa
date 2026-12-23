@@ -1,5 +1,5 @@
-import {getShared} from './src-shared-runtime.js';
-import {DEDICATION_SIGN} from './src-content-seeds.js';
+import {getShared} from '../shared/runtime.js';
+import {DEDICATION_SIGN} from './seeds.js';
 const key='mi-rosa-isabel-dedication-v1';
 let sharedValue=null;
 export async function initDedication(){

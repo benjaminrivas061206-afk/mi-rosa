@@ -31,6 +31,14 @@
     .action{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #74313d;border-radius:999px;padding:14px 25px;color:#fff4df;background:linear-gradient(135deg,#a94d5b,#733440);box-shadow:0 8px 20px #71413b35;text-decoration:none;font-size:1.1rem;transition:transform .2s,filter .2s}
     .action:hover{transform:translateY(-2px);filter:brightness(1.07)}
     .small{font: .82rem/1.6 Arial,sans-serif;color:#90795e;margin-top:13px}
+    .poem-discovery{max-width:650px;margin:22px auto;padding:16px 18px;border:1px solid var(--olive);border-radius:16px;background:rgba(var(--earth-rgb),.76);color:var(--kelp);text-align:left}
+    .poem-discovery summary{cursor:pointer;text-align:center;color:var(--burgundy);font-size:1.05rem}
+    .poem-discovery h2{margin:14px 0 8px;text-align:center;color:var(--rose);font-weight:500}
+    .poem-discovery p{margin:0;text-align:center;white-space:pre-line;font-size:1.12rem;line-height:1.8}
+    .poem-discovery a{display:block;width:max-content;max-width:100%;margin:14px auto 0;color:var(--burgundy);text-align:center}
+    .gift-petal-rain{position:fixed;inset:0;z-index:25;overflow:hidden;pointer-events:none}
+    .gift-petal{position:absolute;top:-25px;color:var(--rose);opacity:0;filter:drop-shadow(0 2px 2px rgba(var(--burgundy-rgb),.2));animation:gift-petal-fall var(--duration,7s) ease-in forwards}
+    @keyframes gift-petal-fall{0%{opacity:0;transform:translate3d(0,-4vh,0) rotate(0)}12%{opacity:.75}80%{opacity:.65}100%{opacity:0;transform:translate3d(var(--drift,35px),108vh,0) rotate(var(--spin,360deg))}}
     footer{text-align:center;margin:23px 0 0;color:#fff5dc;text-shadow:0 1px 5px #49351e80;font-size:.95rem}
     @media(max-width:620px){main{margin:12px auto 25px}.topline{padding-top:22px}.hero{padding:15px 20px 30px}.details{grid-template-columns:1fr;max-width:330px;gap:8px}.detail{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px}.detail span{margin:0;font-size:1.35rem}.detail strong{font-size:.95rem}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
@@ -125,6 +133,7 @@
       <span class="petal" style="--x:92%;--delay:2.9s;--drift:-35px;--spin:320deg;--size:20px">✿</span>
     </div>
   </section>
+  <div class="gift-petal-rain" id="giftPetalRain" aria-hidden="true"></div>
   <main id="giftPage" inert>
     <article class="card">
       <div class="topline">Un pequeño regalo hecho con cariño</div>
@@ -168,6 +177,7 @@
           <div class="detail"><span aria-hidden="true">📚</span><strong>Libros y poemas</strong></div>
           <div class="detail"><span aria-hidden="true">🐈‍⬛</span><strong>El gato y el mapache</strong></div>
         </div>
+        <details class="poem-discovery"><summary>Hay una rosa con un poema nuevo por descubrir</summary><h2>Lo que fue, fue</h2><p>Lo que fue, fue y lo que será, será.<br>La rosa no pregunta al tiempo:<br>abre despacio sus pétalos<br>bajo un cielo que cambia.<br><br>Hoy basta el patio, una nota<br>y el cariño con que hice este jardín.</p><a href="https://benjaminrivas061206-afk.github.io/mi-rosa/isabel/#jardin">Encontrar esta rosa en el jardín ✿</a></details>
         <a class="action" href="https://benjaminrivas061206-afk.github.io/mi-rosa/isabel/">Entrar a Mi Rosa <span aria-hidden="true">✿</span></a>
         <div class="small">Puedes volver cuando quieras. Este jardín es para ti.</div>
       </section>
@@ -188,6 +198,17 @@
       window.setTimeout(finish, 6500);
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         window.setTimeout(finish, 250);
+      }
+      const petals=document.getElementById('giftPetalRain');
+      if(petals&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        const flowers=['✿','❀','✽'];let active=0;
+        window.setInterval(()=>{
+          if(document.hidden||active>=8)return;
+          const petal=document.createElement('span');petal.className='gift-petal';petal.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+          petal.style.left=(Math.random()*100)+'%';petal.style.fontSize=(12+Math.random()*13)+'px';petal.style.setProperty('--duration',(6+Math.random()*4)+'s');
+          petal.style.setProperty('--drift',((Math.random()-.5)*160)+'px');petal.style.setProperty('--spin',((Math.random()>.5?1:-1)*(220+Math.random()*500))+'deg');
+          petals.append(petal);active++;petal.addEventListener('animationend',()=>{petal.remove();active--},{once:true});
+        },1500);
       }
     })();
   </script>

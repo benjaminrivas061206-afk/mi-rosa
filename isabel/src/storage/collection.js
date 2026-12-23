@@ -1,4 +1,11 @@
-import {getShared} from './src-shared-runtime.js';
+import {getShared} from '../shared/runtime.js';
+export const MAX_SONG_BYTES=50*1024*1024;
+export function validateSongFile(file){
+  if(!file)return '';
+  if(file.size>MAX_SONG_BYTES)return 'El audio supera 50 MB. Elige un archivo más pequeño para guardarlo de forma fiable.';
+  if(file.type?.startsWith('audio/')||/\.(mp3|m4a|aac|wav|ogg|oga|opus|flac)$/i.test(file.name||''))return '';
+  return 'Elige un archivo MP3, M4A, AAC, WAV, OGG, OPUS o FLAC.';
+}
 export let database;
 export function openCollection(){
   if(getShared())return Promise.resolve();

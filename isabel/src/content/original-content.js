@@ -1,5 +1,5 @@
-import {getShared} from './src-shared-runtime.js';
-import {ROSES,LETTER} from './src-content-seeds.js';
+import {getShared} from '../shared/runtime.js';
+import {ROSES,LETTER} from './seeds.js';
 const key='mi-rosa-isabel-original-v1';
 let current=null;
 export async function saveOriginalContent(value){
@@ -15,7 +15,11 @@ export async function loadOriginalContent(){
     try{current=JSON.parse(localStorage.getItem(key)||'null')}catch{current=null}
   }
   if(!current)return;
-  if(Array.isArray(current.roses))ROSES.splice(0,ROSES.length,...current.roses);
+  if(Array.isArray(current.roses)){
+    const merged=[...current.roses].filter(x=>x?.id),ids=new Set(merged.map(x=>x.id));
+    for(const seed of ROSES)if(!ids.has(seed.id)&&merged.length<100){merged.push(seed);ids.add(seed.id)}
+    ROSES.splice(0,ROSES.length,...merged.slice(0,100));
+  }
   if(Array.isArray(current.letter))LETTER.splice(0,LETTER.length,...current.letter);
   const moon=document.querySelector('.moon-note p');
   if(moon&&typeof current.moon==='string')moon.textContent=current.moon;

@@ -1,6 +1,6 @@
-import {config} from './src-shared-config.js';
-import {createBackend} from './src-shared-backend.js';
-import {setShared} from './src-shared-runtime.js';
+import {config} from './config.js';
+import {createBackend} from './backend.js';
+import {setShared} from './runtime.js';
 function status(text){
   let bar=document.getElementById('sharedStatus');
   if(!bar){bar=document.createElement('div');bar.id='sharedStatus';bar.className='shared-status';document.body.prepend(bar)}

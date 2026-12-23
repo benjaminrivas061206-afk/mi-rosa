@@ -7,14 +7,30 @@
 #rosaPets .raccoon .sprite{animation-delay:-1.7s}
 #rosaPets .eyes{animation:rosaBlink 5s steps(1,end) infinite;transform-origin:center;transform-box:fill-box}
 #rosaPets .react .sprite{animation:rosaHop .65s steps(5,end) 2}
+#rosaPets .move-hop .sprite{animation:rosaHop .65s steps(5,end) 2}
+#rosaPets .move-twirl .sprite{animation:rosaTwirl 1s ease-in-out 1}
+#rosaPets .move-stretch .sprite{animation:rosaStretch 1.2s ease-in-out 1}
+#rosaPets .move-peek .sprite{animation:rosaPeek .9s steps(3,end) 1}
+#rosaPets .move-wave .sprite{animation:rosaWave .9s ease-in-out 1}
+#rosaPets .move-bounce .sprite{animation:rosaBounce .8s ease-in-out 2}
+#rosaPets .move-prance .sprite{animation:rosaPrance .95s steps(4,end) 1}
+#rosaPets .move-sit .sprite{animation:rosaSit 1.1s ease-in-out 1}
 #rosaPets .sleep .sprite{animation:rosaBreathe 5s ease-in-out infinite}
 #rosaPets .petBubble{position:absolute;bottom:86px;right:0;width:max-content;max-width:min(210px,65vw);border:1px solid #b28c55;background:#fff3da;color:#583b2b;box-shadow:0 4px 12px #6e4b3033;border-radius:12px;padding:9px 12px;font:14px/1.4 var(--sans,Arial,sans-serif);pointer-events:none}
 #rosaPets .petBubble[hidden]{display:none}
+#rosaPets .petBubble.special{border-color:var(--palette-rose,#85383E);background:var(--palette-earth,#D7CAB7);box-shadow:0 6px 18px rgba(var(--palette-burgundy-rgb,62,9,17),.3);font-weight:700}
 #rosaPets .petToggle{pointer-events:auto;border:1px solid #b99a6a;background:#fff1d7;color:#67452f;border-radius:50%;width:30px;height:30px;padding:0;font-size:16px;cursor:pointer}
 #rosaPets .pet:focus-visible,#rosaPets .petToggle:focus-visible{outline:2px solid #9b4654;outline-offset:2px}
 #rosaPets .pet[hidden]{display:none}
 @keyframes rosaBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @keyframes rosaBlink{0%,92%,96%,100%{opacity:1}94%{opacity:0}}
 @keyframes rosaHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-9px)}70%{transform:translateY(-3px)}}
+@keyframes rosaTwirl{0%,100%{transform:rotate(0) translateY(0)}45%{transform:rotate(-16deg) translateY(-5px)}75%{transform:rotate(16deg) translateY(-3px)}}
+@keyframes rosaStretch{0%,100%{transform:scale(1,1)}35%{transform:scale(1.04,.88) translateY(3px)}70%{transform:scale(.94,1.08) translateY(-3px)}}
+@keyframes rosaPeek{0%,100%{transform:translateX(0)}35%{transform:translateX(-7px) rotate(-5deg)}70%{transform:translateX(5px) rotate(4deg)}}
+@keyframes rosaWave{0%,100%{transform:rotate(0) translateY(0)}30%{transform:rotate(-8deg) translateY(-3px)}65%{transform:rotate(9deg) translateY(-5px)}}
+@keyframes rosaBounce{0%,100%{transform:translateY(0)}35%{transform:translateY(-11px)}60%{transform:translateY(0)}80%{transform:translateY(-5px)}}
+@keyframes rosaPrance{0%,100%{transform:translateX(0)}30%{transform:translateX(-5px) translateY(-5px)}65%{transform:translateX(6px) translateY(-2px)}}
+@keyframes rosaSit{0%,100%{transform:translateY(0) scaleY(1)}40%{transform:translateY(4px) scaleY(.91)}70%{transform:translateY(-2px) scaleY(1.03)}}
 @media(max-width:600px){#rosaPets{right:6px;bottom:6px}#rosaPets .pet{width:56px;height:60px}#rosaPets .petBubble{bottom:64px}}
 @media(prefers-reduced-motion:reduce){#rosaPets .sprite,#rosaPets .eyes{animation:none!important}}

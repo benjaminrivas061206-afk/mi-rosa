@@ -1,0 +1,22 @@
+REGALO PARA ISABEL
+
+Abre index.html para ver la presentación. La portada pública está en:
+https://benjaminrivas061206-afk.github.io/mi-rosa/regalo/
+
+El botón «Entrar a Mi Rosa» abre el jardín en:
+https://benjaminrivas061206-afk.github.io/mi-rosa/isabel/
+
+La portada incluye una apertura animada, pétalos suaves y un poema desplegable titulado «Lo que fue, fue». El botón para saltar la animación sigue disponible.
+
+Para enviarla por WhatsApp, copia la dirección de la presentación, abre el chat de Isabel, pégala y envíala. El enlace del botón hacia el jardín ya está incorporado.
+
+La paleta está al principio del bloque CSS de index.html:
+Tierra        #D7CAB7
+Oliva         #71774B
+Verde kelp    #383C23
+Rosa apagado  #85383E
+Borgoña       #3E0911
+
+El ZIP «Mi-Rosa-Isabel-web-paleta-final.zip» contiene los archivos del jardín actual. El proyecto fuente privado incluye la guía para Windows.
+
+El sitio se abre por internet, pero lo que se guarde en el jardín queda en cada navegador hasta completar la conexión con Supabase. No hay sincronización entre dispositivos por ahora.

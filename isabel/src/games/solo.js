@@ -1,9 +1,9 @@
-import {glyph,white,initial,legal,move,result} from './src-games-chess.js';
-import {initialTtt,playTtt} from './src-games-tictactoe.js';
-import {chooseChessMove,chooseTttMove} from './src-games-solo-engine.js';
-import {createSoloStore} from './src-games-solo-store.js';
-import {matches} from './src-storage-matches.js';
-import {getShared} from './src-shared-runtime.js';
+import {glyph,white,initial,legal,move,result} from './chess.js';
+import {initialTtt,playTtt} from './tictactoe.js';
+import {chooseChessMove,chooseTttMove} from './solo-engine.js';
+import {createSoloStore} from './solo-store.js';
+import {matches} from '../storage/matches.js';
+import {getShared} from '../shared/runtime.js';
 
 const el=id=>document.getElementById(id);
 const backend=getShared(),store=createSoloStore(matches,backend);

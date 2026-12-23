@@ -1,4 +1,4 @@
-import {config} from './src-shared-config.js';
+import {config} from './shared/config.js';
 let installPrompt=null;
 const button=document.getElementById('installApp');
 const status=document.getElementById('installStatus');

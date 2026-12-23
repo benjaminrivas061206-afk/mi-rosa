@@ -1,23 +1,24 @@
-import './src-install.js';
-import {startShared} from './src-shared-entry.js';
+import './install.js';
+import {startShared} from './shared/entry.js';
 const backend=await startShared();
 window.addEventListener('mirosa-error',e=>{
   const toast=document.getElementById('toast');
   toast.textContent=e.detail||'No se pudo actualizar la sala.';
   toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),3500);
 });
-const dedication=await import('./src-content-dedication.js');
-const original=await import('./src-content-original-content.js');
+const dedication=await import('./content/dedication.js');
+const original=await import('./content/original-content.js');
 await original.loadOriginalContent().catch(e=>window.dispatchEvent(new CustomEvent('mirosa-error',{detail:e.message})));
 await dedication.initDedication().catch(e=>window.dispatchEvent(new CustomEvent('mirosa-error',{detail:e.message})));
-const content=await import('./src-content-ui.js');
-await import('./src-games-garden-ui.js');
-await import('./src-games-board-ui.js');
-const collection=await import('./src-content-collection-ui.js');
-const messages=await import('./src-content-messages.js');
-await import('./src-games-table-ui.js');
-await import('./src-content-backup-ui.js');
-await import('./src-shared-pets.js');
+const content=await import('./content/ui.js');
+await import('./games/garden-ui.js');
+await import('./content/world-builder.js');
+await import('./shared/petals.js');
+await import('./games/board-ui.js');
+const collection=await import('./content/collection-ui.js');
+await import('./games/table-ui.js');
+await import('./content/backup-ui.js');
+await import('./shared/pets.js');
 if(backend){
   let timer;
   const pending=new Set();
@@ -31,7 +32,7 @@ if(backend){
     timer=setTimeout(async()=>{
       const kinds=new Set(pending);pending.clear();
       try{
-        if(kinds.has('*')||kinds.has('memories')){await content.renderMemories();await messages.renderMessages()}
+        if(kinds.has('*')||kinds.has('memories'))await content.renderMemories();
         if(kinds.has('*')||kinds.has('rules')||kinds.has('aiMemories'))await content.renderAi();
         if(kinds.has('*')||kinds.has('books')||kinds.has('songs'))await collection.refresh();
       }catch(err){window.dispatchEvent(new CustomEvent('mirosa-error',{detail:err.message}))}
@@ -40,4 +41,4 @@ if(backend){
   backend.refresh();
 }
 
-await import('./src-games-solo.js');
+await import('./games/solo.js');

@@ -1,7 +1,8 @@
-import {openCollection,list,saveItem,removeItem} from './src-storage-collection.js';
-import {STARTER_BOOKS} from './src-content-seeds.js';
+import {openCollection,list,saveItem,removeItem,validateSongFile} from '../storage/collection.js';
+import {STARTER_BOOKS} from './seeds.js';
+import {getShared} from '../shared/runtime.js';
 const by=id=>document.getElementById(id);
-let books=[],songs=[],readerUrl=null,playing=null,ctx=null,oscillators=[];
+let books=[],songs=[],readerUrl=null,playing=null,ctx=null,oscillators=[],songUrls=[];
 let editingBook=null,editingSong=null;
 const id=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 function button(label,fn){const b=document.createElement('button');b.className='ghost';b.textContent=label;b.onclick=fn;return b}
@@ -63,6 +64,7 @@ by('bookForm').onsubmit=async e=>{
   }catch{by('bookStatus').textContent='No se pudo guardar. Revisa el espacio disponible.'}
 };
 const melodies=[
+  {title:'Piano tranquilo del jardín',notes:[60,64,67,72,67,64,62,64,60,64,69,72,69,64,62,60],step:.62},
   {title:'Luz en el rosal',notes:[60,64,67,72,71,67,64,62,60,64,67,69,67,64,62,60]},
   {title:'Paseo de piedra',notes:[57,60,64,60,57,55,57,60,62,65,64,62,60,57,55,57]},
   {title:'Agua de mediodía',notes:[65,69,72,69,67,65,64,62,65,67,69,72,74,72,69,65]}
@@ -72,24 +74,30 @@ function stop(){
   for(const o of oscillators){try{o.stop()}catch{}}oscillators=[];
   if(ctx){ctx.close().catch(()=>{});ctx=null}
 }
-function playMelody(notes){
+function playMelody(notes,step=.48){
   stop();const Audio=window.AudioContext||window.webkitAudioContext;
-  if(!Audio){by('songStatus').textContent='Audio no disponible en este navegador.';return}
-  ctx=new Audio();const start=ctx.currentTime+.05;
+  if(!Audio){by('songStatus').textContent='El navegador no ofrece reproducción de audio.';return}
+  ctx=new Audio();const master=ctx.createGain();master.gain.value=.1;master.connect(ctx.destination);const start=ctx.currentTime+.08;
   notes.forEach((n,i)=>{
-    const o=ctx.createOscillator(),g=ctx.createGain(),t=start+i*.38;
-    o.type='sine';o.frequency.value=440*Math.pow(2,(n-69)/12);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.13,t+.025);g.gain.exponentialRampToValueAtTime(.001,t+.36);
-    o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.37);oscillators.push(o);
+    const t=start+i*step,frequency=440*Math.pow(2,(n-69)/12);
+    for(const [harmonic,volume] of [[1,.72],[2,.18],[3,.07]]){
+      const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=frequency*harmonic;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+1.35);
+      o.connect(g);g.connect(master);o.start(t);o.stop(t+1.4);oscillators.push(o);
+    }
   });
 }
 by('stopMelody').onclick=stop;
+by('playCalmPiano').onclick=()=>playMelody(melodies[0].notes,melodies[0].step);
+by('stopCalmPiano').onclick=stop;
 function renderSongs(){
+  if(playing){playing.pause();playing=null}
+  for(const url of songUrls)URL.revokeObjectURL(url);songUrls=[];
   const grid=by('songsGrid');grid.replaceChildren();
-  for(const m of melodies){const d=card(m.title,'Melodía instrumental original de muestra');d.append(button('▶ Escuchar',()=>playMelody(m.notes)));grid.append(d)}
+  for(const m of melodies){const d=card(m.title,m.title==='Piano tranquilo del jardín'?'Melodía original, suave y de volumen bajo. Se reproduce cuando tocas el botón.':'Melodía instrumental original de muestra');d.append(button('▶ Escuchar',()=>playMelody(m.notes,m.step||.48)));grid.append(d)}
   for(const s of ordered(songs,songSort)){
     const d=card(s.title,'Canción guardada');
-    if(s.file){const a=document.createElement('audio');a.controls=true;const url=URL.createObjectURL(s.file);a.src=url;a.onplay=()=>{stop();playing=a};d.append(a)}
+    if(s.file){const a=document.createElement('audio');a.controls=true;const url=URL.createObjectURL(s.file);songUrls.push(url);a.src=url;a.preload='none';a.onplay=()=>{stop();playing=a};d.append(a)}
     if(s.url){const a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener';a.textContent='Abrir canción';d.append(a)}
     d.append(button('Editar',()=>{
       editingSong=s;cancelSong.hidden=false;by('songTitle').value=s.title;by('songUrl').value=s.url||'';
@@ -104,9 +112,15 @@ by('songForm').onsubmit=async e=>{
   e.preventDefault();const url=by('songUrl').value.trim(),file=by('songFile').files[0];
   if(!url&&!file&&!editingSong?.file){by('songStatus').textContent='Añade un enlace o audio.';return}
   if(url&&!/^https?:\/\//i.test(url)){by('songStatus').textContent='Usa un enlace web válido.';return}
+  const fileError=validateSongFile(file);if(fileError){by('songStatus').textContent=fileError;return}
   try{await saveItem('songs',{id:editingSong?.id||id(),title:by('songTitle').value.trim(),url,file:file||editingSong?.file||null,created:editingSong?.created||Date.now()});
-    editingSong=null;cancelSong.hidden=true;by('songForm').reset();by('songStatus').textContent='Canción guardada.';await refresh();
+    editingSong=null;cancelSong.hidden=true;by('songForm').reset();by('songStatus').textContent=getShared()?'Canción guardada en la sala.':'Canción guardada en este dispositivo.';await refresh();
   }catch{by('songStatus').textContent='No se pudo guardar la canción.'}
+};
+by('songFile').onchange=()=>{
+  const file=by('songFile').files[0];if(!file)return;
+  const fileError=validateSongFile(file);if(fileError){by('songFile').value='';by('songStatus').textContent=fileError;return}
+  by('songStatus').textContent=`Audio listo: ${file.name} · ${Math.max(1,Math.round(file.size/1024/1024))} MB. Ahora toca Guardar canción.`;
 };
 export async function refresh(){[books,songs]=await Promise.all([list('books'),list('songs')]);renderBooks();renderSongs()}
 function dataUrl(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}

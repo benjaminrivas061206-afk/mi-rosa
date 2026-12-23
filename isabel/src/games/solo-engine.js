@@ -1,5 +1,5 @@
-import {white,legal} from './src-games-chess.js';
-import {playTtt} from './src-games-tictactoe.js';
+import {white,legal} from './chess.js';
+import {playTtt} from './tictactoe.js';
 
 export function chessChoices(state,color){
   const moves=[];

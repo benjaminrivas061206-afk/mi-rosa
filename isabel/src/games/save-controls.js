@@ -1,5 +1,5 @@
-import {matches} from './src-storage-matches.js';
-import {getShared} from './src-shared-runtime.js';
+import {matches} from '../storage/matches.js';
+import {getShared} from '../shared/runtime.js';
 export function addSaveControls(anchor,game,getState,setState){
   if(getShared())return;
   const group=document.createElement('div');group.className='save-controls';

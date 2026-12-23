@@ -1,5 +1,5 @@
-import {getShared} from './src-shared-runtime.js';
-import {ConflictError} from './src-shared-backend.js';
+import {getShared} from './runtime.js';
+import {ConflictError} from './backend.js';
 export function createGameCoordinator(backend,onError=()=>{}){
   const games=new Map();
   const player=backend?.role==='cat'?0:1;

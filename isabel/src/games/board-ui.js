@@ -1,11 +1,8 @@
-import {glyph,white,initial,legal,move,result} from './src-games-chess.js';
-import {initialTtt,playTtt} from './src-games-tictactoe.js';
-import {db,openDB,put} from './src-storage-memories.js';
-import {renderMemories,toast} from './src-content-ui.js';
-import {addSaveControls} from './src-games-save-controls.js';
-import {gameSync} from './src-shared-game-sync.js';
-import {getShared} from './src-shared-runtime.js';
-import {EXTRA_NOTES} from './src-content-seeds.js';
+import {glyph,white,initial,legal,move,result} from './chess.js';
+import {initialTtt,playTtt} from './tictactoe.js';
+import {addSaveControls} from './save-controls.js';
+import {gameSync} from '../shared/game-sync.js';
+import {getShared} from '../shared/runtime.js';
 const el=id=>document.getElementById(id);
 let chess=initial(),selected=null,history=[];
 function chessRender(){
@@ -56,21 +53,8 @@ addSaveControls(el('chessUndo'),'chess',()=>chess,s=>{chess=s;selected=null;hist
 addSaveControls(el('tttReset'),'ttt',()=>ttt,s=>{ttt=s;tttRender()});
 void gameSync.watch('chess',chess,s=>{chess=s;selected=null;history=[];chessRender()});
 void gameSync.watch('ttt',ttt,s=>{ttt=s;tttRender()});
-for(const {title,text,place} of EXTRA_NOTES){
-  const card=document.createElement('div');card.className='parchment extra-note';
-  const h=document.createElement('h3'),p=document.createElement('p'),b=document.createElement('button');
-  h.textContent=title;p.textContent=text;b.className='btn small';b.textContent='Guardar en recuerdos';
-  b.onclick=async()=>{
-    try{
-      if(!db)await openDB();
-      await put('memories',{id:crypto.randomUUID(),title,text,place,emoji:'✉️',date:'Nota de ejemplo',createdAt:Date.now()});
-      await renderMemories();toast('Nota guardada en recuerdos.');
-    }catch{toast('No se pudo guardar en este navegador.')}
-  };
-  card.append(h,p,b);el('extraNotes').append(card);
-}
 const nav=document.querySelector('.nav');
-for(const [label,id] of [['Mensajes','mensajes-extra'],['Ajedrez y X/O','juegos-extra']]){
+for(const [label,id] of [['Ajedrez y X/O','juegos-extra']]){
   const b=document.createElement('button');b.textContent=label;b.onclick=()=>el(id).scrollIntoView({behavior:'smooth'});nav.append(b);
 }
 chessRender();tttRender();
