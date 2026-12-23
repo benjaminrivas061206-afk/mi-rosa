@@ -1,4 +1,4 @@
-const CACHE='mi-rosa-compartida-'+self.registration.scope+'-v1798061919200';
+const CACHE='mi-rosa-compartida-'+self.registration.scope+'-v1798064896527';
 const FILES=[
   "./",
   "./index.html",
@@ -33,6 +33,7 @@ const FILES=[
   "./src-storage-matches.js",
   "./src-storage-memories.js",
   "./styles-mobile.css",
+  "./styles-palette.css",
   "./styles-pets.css",
   "./styles-shared.css",
   "./styles-theme.css",

@@ -5,8 +5,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ead7ac",
-  "theme_color": "#f3d99a",
+  "background_color": "#D7CAB7",
+  "theme_color": "#383C23",
   "icons": [
     {"src":"./icons-rosa-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
     {"src":"./icons-rosa-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
