@@ -1,0 +1,22 @@
+#rosaPets{position:static;display:block;padding:0;z-index:auto}
+#rosaPets .pet{position:fixed;bottom:12px;right:8px;z-index:45}
+#rosaPets .cat{right:86px}
+#rosaPets .petToggle{position:fixed;right:12px;bottom:92px;z-index:45}
+#rosaPets .petBubble{position:fixed;right:12px;bottom:130px;z-index:46}
+.shared-status{padding:7px 12px;background:#526847;color:#fff5dc;text-align:center;font-size:.82rem}
+.shared-status a,.shared-status button{color:inherit;text-decoration:underline}
+.shared-gate{position:fixed;inset:0;z-index:2000;background:#d9c18e;display:grid;place-items:center;padding:15px}
+.shared-login{width:min(440px,100%)}
+.shared-login h2{font:600 2.4rem var(--old);color:#713d43;margin:0}
+.shared-login form,.shared-login label{display:grid;gap:10px}
+.message-list{display:grid;gap:10px;max-height:380px;overflow:auto;margin:14px 0}
+.message-card{background:#f8e9ca;border:1px solid #d0b681;border-radius:14px;padding:12px}
+.message-card p{white-space:pre-wrap;margin:5px 0;overflow-wrap:anywhere}
+#messageForm{display:grid;gap:10px}
+#messageForm textarea{min-height:80px}
+@media(max-width:600px){
+  #rosaPets .pet{bottom:8px;right:5px}
+  #rosaPets .cat{right:63px}
+  #rosaPets .petToggle{bottom:70px;right:8px}
+  #rosaPets .petBubble{bottom:106px;right:8px}
+}

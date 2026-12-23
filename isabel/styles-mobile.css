@@ -1,0 +1,35 @@
+.save-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+[hidden]{display:none!important}
+.dedication-editor{max-width:900px;margin:14px auto}
+.dedication-editor form{margin-top:12px}
+.dedication-editor label{display:grid;gap:5px}
+#dedicationSign{white-space:pre-line}
+.save-controls [role=status]{font-size:.85rem;color:var(--muted)}
+.file-label{cursor:pointer;display:inline-flex;align-items:center}
+button,.file-label,.input,select{touch-action:manipulation}
+button:focus-visible,a:focus-visible,.file-label:focus-visible{outline:3px solid #8b3945;outline-offset:3px}
+.extra-board button{min-width:0;min-height:0}
+@media(pointer:coarse){
+  button:not(.rose-point):not(.firefly):not(.extra-board button){min-height:44px}
+  .nav button,.file-label{min-height:44px}
+}
+@media(max-width:650px){
+  .topbar{padding:8px 12px;gap:5px}
+  .nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:3px;scrollbar-width:thin}
+  .nav button{white-space:nowrap;flex-shrink:0}
+  .section{padding:38px 0;scroll-margin-top:110px}
+  .hero{min-height:0}
+  .hero-frame{min-height:430px}
+  .hero-copy{padding:36px 12px 22px}
+  .hero h1{font-size:clamp(3.5rem,16vw,5rem)}
+  .hero-sub{font-size:1.25rem}
+  .hero-actions .btn,.save-controls .ghost,.file-label{min-height:44px}
+  .memory-grid,.path-grid,.collection-grid,.table-games,.extra-games{grid-template-columns:1fr}
+  .panel,.parchment{padding:18px}
+  .memory-tools .left,.memory-tools .right{width:100%}
+  .collection-form input,.collection-form textarea,.form-grid input,.form-grid textarea{font-size:16px;max-width:100%}
+  .modal{max-height:85dvh;padding:18px}
+  .garden-caption{white-space:normal;text-align:center}
+  .extra-board{width:100%;border-width:3px}
+  .extra-board button{font-size:clamp(19px,6vw,36px)}
+}

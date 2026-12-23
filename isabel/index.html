@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3d99a">
+<title>Mi Rosa de Isabel · Jardín medieval</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons-rosa.svg">
+<link rel="apple-touch-icon" href="./icons-rosa-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Un pequeño mundo medieval para recorrer, jugar y crear recuerdos juntos.">
+
+
+
+<link rel="stylesheet" href="./styles-theme.css">
+<link rel="stylesheet" href="./styles-mobile.css">
+<link rel="stylesheet" href="./styles-pets.css">
+<link rel="stylesheet" href="./styles-shared.css">
+</head>
+<body>
+<div class="sunwash"></div><div class="grain"></div>
+<nav class="topbar"><div class="brand"><span class="brandmark">🌹</span><span>Mi Rosa <small style="font: .72rem var(--sans);color:#8a765b">· jardín de mediodía</small></span></div><div class="nav"><button class="active" data-scroll="inicio">Inicio</button><button data-scroll="historia">El significado</button><button data-scroll="musica">Música</button><button data-scroll="jardin">El jardín</button><button data-scroll="recuerdos">Recuerdos</button><button data-scroll="caminos">Lugares</button><button data-scroll="explorar">Explorar</button><button data-scroll="carta">La carta</button><button data-scroll="asistente">Archivo de la IA</button></div><button data-scroll="practica-solo">Práctica individual</button></nav>
+<main>
+<section class="hero wrap" id="inicio"><div class="hero-frame">
+<svg class="landscape" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Jardín medieval de rosas bajo el sol del mediodía">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f8dfa0"/><stop offset=".62" stop-color="#f4d69a"/><stop offset="1" stop-color="#d4c58c"/></linearGradient><linearGradient id="grass" x2="0" y2="1"><stop stop-color="#a6b678"/><stop offset="1" stop-color="#526f47"/></linearGradient><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#e4d2ad"/><stop offset="1" stop-color="#a58e6d"/></linearGradient><radialGradient id="sun"><stop stop-color="#fff8cf"/><stop offset="1" stop-color="#e9bd6e" stop-opacity="0"/></radialGradient></defs>
+<rect width="1600" height="900" fill="url(#sky)"/><circle cx="1260" cy="145" r="230" fill="url(#sun)"/><circle cx="1260" cy="145" r="58" fill="#fff1bd" opacity=".92"/>
+<!-- distant hills --> <path d="M0 450 Q230 330 470 430 T920 410 T1600 390 V900 H0Z" fill="#b4bd83"/><path d="M0 515 Q250 405 500 495 T1000 480 T1600 450 V900 H0Z" fill="#819b65"/>
+<!-- castle --> <g fill="url(#stone)" stroke="#947d5e" stroke-width="7"><path d="M570 420 V265 H650 V420Z"/><path d="M650 420 V220 H790 V420Z"/><path d="M790 420 V270 H875 V420Z"/><path d="M550 265 L610 190 L670 265Z"/><path d="M630 220 L720 120 L810 220Z"/><path d="M770 270 L832 195 L895 270Z"/><path d="M685 420 V330 Q720 275 755 330 V420Z" fill="#6e5948"/><path d="M600 315 H625 V350 H600Z M700 250 H730 V285 H700Z M820 305 H845 V340 H820Z" fill="#8e7659"/></g>
+<!-- meadow --> <path d="M0 535 Q400 480 760 560 T1600 525 V900 H0Z" fill="url(#grass)"/>
+<!-- garden paths --> <path d="M740 900 Q800 720 790 560 Q800 515 830 520 Q850 700 940 900Z" fill="#d9c29a" opacity=".9"/><path d="M0 760 Q340 680 700 720 L710 765 Q350 750 0 840Z" fill="#cdb58c" opacity=".8"/>
+<!-- oak trees --> <g><g fill="#4e6c43"><path d="M120 570 Q50 470 110 390 Q45 300 150 260 Q230 205 280 290 Q370 300 345 400 Q405 485 310 555Z"/><path d="M1320 560 Q1245 465 1310 380 Q1250 300 1340 255 Q1430 205 1485 290 Q1570 320 1530 420 Q1580 490 1490 555Z"/></g><g fill="#78915a"><circle cx="170" cy="350" r="80"/><circle cx="270" cy="390" r="75"/><circle cx="1400" cy="350" r="90"/><circle cx="1490" cy="405" r="68"/></g><g stroke="#684d36" stroke-width="24" fill="none"><path d="M225 560 Q210 470 235 390 M225 465 L150 400 M235 430 L300 365"/><path d="M1405 565 Q1410 470 1390 390 M1400 460 L1320 400 M1390 430 L1475 360"/></g></g>
+<!-- rose pergolas --> <g stroke="#77563c" stroke-width="12" fill="none"><path d="M330 655 V480 Q470 370 610 480 V655 M1000 650 V480 Q1130 370 1260 480 V650"/><path d="M330 480 Q470 390 610 480 M1000 480 Q1130 390 1260 480" stroke-width="9"/></g><g fill="#527447"><path d="M330 500 Q390 400 455 455 Q520 390 610 500 L600 540 Q500 470 430 530 Q370 475 340 550Z"/><path d="M1000 500 Q1060 400 1125 455 Q1190 390 1260 500 L1250 540 Q1150 470 1080 530 Q1040 475 1010 550Z"/></g>
+<!-- rose clusters --> <g fill="#a74452"><g><circle cx="365" cy="480" r="22"/><circle cx="420" cy="448" r="20"/><circle cx="480" cy="458" r="23"/><circle cx="545" cy="445" r="19"/><circle cx="590" cy="480" r="21"/></g><g><circle cx="1030" cy="480" r="21"/><circle cx="1080" cy="448" r="20"/><circle cx="1145" cy="458" r="24"/><circle cx="1205" cy="445" r="19"/><circle cx="1240" cy="480" r="21"/></g></g>
+<!-- flower beds --> <g fill="#a43f50"><circle cx="180" cy="700" r="15"/><circle cx="225" cy="720" r="17"/><circle cx="270" cy="690" r="14"/><circle cx="1320" cy="700" r="16"/><circle cx="1370" cy="720" r="18"/><circle cx="1420" cy="690" r="15"/><circle cx="650" cy="640" r="13"/><circle cx="930" cy="650" r="14"/></g><g fill="#f1c1a2"><circle cx="180" cy="700" r="5"/><circle cx="225" cy="720" r="5"/><circle cx="270" cy="690" r="5"/><circle cx="1320" cy="700" r="5"/><circle cx="1370" cy="720" r="5"/><circle cx="1420" cy="690" r="5"/></g>
+<!-- fountain --> <g><ellipse cx="810" cy="620" rx="95" ry="25" fill="#6f8b7b"/><ellipse cx="810" cy="610" rx="95" ry="20" fill="#b6d0bd"/><path d="M800 605 Q780 560 810 535 Q840 560 820 605Z" fill="#c7b28d" stroke="#8c785c" stroke-width="5"/><path d="M810 540 Q790 510 810 480 Q830 510 810 540" fill="#d4e1c8" opacity=".8"/></g>
+<!-- small horses at meadow edge --> <g fill="#72543c"><g transform="translate(75 605) scale(.75)"><path d="M0 25 Q30 0 70 15 L105 5 L125 20 L112 38 L82 35 L70 75 L60 75 L58 38 L30 42 L25 76 L14 76 L13 38 L-5 42Z"/><path d="M100 10 L112 -5 L122 12Z"/></g><g transform="translate(1450 610) scale(.7)"><path d="M0 25 Q30 0 70 15 L105 5 L125 20 L112 38 L82 35 L70 75 L60 75 L58 38 L30 42 L25 76 L14 76 L13 38 L-5 42Z"/><path d="M100 10 L112 -5 L122 12Z"/></g></g>
+<g fill="#fff2c8" opacity=".55"><circle cx="470" cy="180" r="5"/><circle cx="510" cy="230" r="4"/><circle cx="1000" cy="175" r="4"/><circle cx="1080" cy="240" r="5"/></g>
+</svg>
+<div class="hero-shade"></div><div class="hero-copy"><div class="eyebrow">Un pequeño mundo para Isabel</div><h1>Mi Rosa de Isabel</h1><p class="hero-sub">Un jardín medieval bajo la luz tibia del mediodía</p><div class="hero-actions"><button class="btn" data-scroll="jardin">Entrar al jardín ✿</button><button class="btn light" data-scroll="carta">Leer la dedicatoria</button></div><div class="scroll-note">«Donde cada rosa guarda una historia»</div></div></div></section>
+
+<section class="section wrap" id="historia"><div class="section-head"><div class="kicker">El origen de este lugar</div><h2>Un reino para recorrer, jugar y crear</h2><div class="ornament">❧</div><p>Este jardín nació de una idea sencilla: convertir los pequeños detalles en lugares que puedan visitarse. No es un escenario que exige respuestas; es un regalo abierto, donde cada quien puede detenerse, mirar y dejar algo de sí si así lo desea.</p></div>
+<div class="intro-grid"><article class="parchment"><span class="seal">✦</span><h3>La razón de sus rosales</h3><p>Hay personas que se quedan en la memoria por cosas que parecen pequeñas: una canción compartida, una conversación, una forma de reír, un gesto amable o una tarde cualquiera. Este jardín está hecho de esa clase de detalles.</p><p>Este mundo reúne árboles antiguos, senderos de piedra, caballos tranquilos, fuentes y rosales. Está pensado para ampliarse con recuerdos y creaciones nuevas.</p><div class="fact-list"><div class="fact"><span>🌹</span><span><b>Las rosas:</b> belleza, carácter y todos esos matices que hacen única a una persona.</span></div><div class="fact"><span>🌳</span><span><b>Los árboles:</b> refugio, tiempo y la posibilidad de descansar a la sombra.</span></div><div class="fact"><span>☀️</span><span><b>El mediodía:</b> calidez, claridad y un mundo que no necesita vivir en la tristeza.</span></div></div></article><article class="parchment quote-card"><span class="seal" style="background:#d0a45b;color:#fff7dd">❦</span><h3>Una nota para quien entre</h3><p>«No hace falta llenar todos los rincones. Un jardín también es hermoso cuando deja espacio para respirar».</p><div class="smallnote">Puedes pasear, jugar, inventar y dejar algo para después.</div></article></div></section>
+
+<section class="section wrap" id="musica"><div class="section-head"><div class="kicker">Una melodía para el paseo</div><h2>La música del jardín</h2><div class="ornament">♫</div><p>Elige una canción de tu dispositivo para acompañar el paseo.</p></div><div class="parchment" style="max-width:760px;margin:auto;text-align:center"><div class="seal">♫</div><h3>Un piano al mediodía</h3><p id="musicStatus">Selecciona un archivo de audio de tu dispositivo para acompañar el recorrido.</p><div style="display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:15px"><label class="btn small" for="musicFile">Elegir música</label><input id="musicFile" type="file" accept="audio/*" class="hidden"><button class="ghost" id="musicToggle" disabled>▶ Reproducir</button><button class="ghost" id="musicStop" disabled>■ Detener</button></div><audio id="gardenAudio" loop></audio></div></section>
+
+<section class="section wrap" id="jardin"><div class="section-head"><div class="kicker">El corazón del reino</div><h2>El jardín de los nueve rosales</h2><div class="ornament">❀</div><p>Estas primeras rosas son solo el comienzo. Pulsa cada una para descubrir su mensaje y después planten nuevas rosas con fotografías, ideas y palabras propias.</p></div>
+<div class="garden-stage"><svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gsky" x2="0" y2="1"><stop stop-color="#f4dc9e"/><stop offset="1" stop-color="#9fb27a"/></linearGradient></defs><rect width="1200" height="500" fill="url(#gsky)"/><circle cx="970" cy="80" r="55" fill="#fff0bd" opacity=".9"/><path d="M0 260 Q260 180 500 270 T1200 230 V500 H0Z" fill="#8fa46a"/><path d="M0 360 Q300 280 600 360 T1200 330 V500 H0Z" fill="#597747"/><path d="M510 500 Q600 390 570 280 L650 280 Q650 400 730 500Z" fill="#d9c39a"/><g stroke="#70553a" stroke-width="12" fill="none"><path d="M120 330 V170 Q250 75 380 170 V330 M820 330 V170 Q950 75 1080 170 V330"/></g><g fill="#527447"><path d="M120 180 Q210 90 250 140 Q310 80 380 180 L370 220 Q250 160 130 220Z M820 180 Q910 90 950 140 Q1010 80 1080 180 L1070 220 Q950 160 830 220Z"/></g><g fill="#a84854"><circle cx="160" cy="170" r="20"/><circle cx="220" cy="135" r="19"/><circle cx="290" cy="140" r="21"/><circle cx="350" cy="175" r="18"/><circle cx="860" cy="170" r="20"/><circle cx="920" cy="135" r="19"/><circle cx="990" cy="140" r="21"/><circle cx="1050" cy="175" r="18"/></g><g fill="#3f663e"><path d="M0 320 Q30 210 110 245 Q190 210 220 320Z M1020 330 Q1070 210 1130 240 Q1180 210 1200 330Z"/></g><g fill="#fff2ce" opacity=".7"><circle cx="430" cy="160" r="5"/><circle cx="760" cy="115" r="4"/><circle cx="690" cy="210" r="4"/></g></svg><div class="garden-label">☀ Mediodía · Patio de los rosales</div><div class="rose-hotspots" id="roseHotspots"></div><div class="garden-caption">Toca una rosa y descubre lo que guarda</div></div></section>
+
+<section class="section wrap" id="recuerdos"><div class="section-head"><div class="kicker">El archivo vivo</div><h2>Recuerdos que pueden crecer</h2><div class="ornament">✧</div><p>El jardín ya tiene una primera colección. Los recuerdos se guardan en la sala cuando está conectada. En modo local permanecen en este dispositivo.</p></div>
+<div class="memory-tools"><div class="left"><button class="btn small" id="addMemory">＋ Plantar un recuerdo</button><button class="ghost" id="exportData">Exportar copia</button><button class="ghost" id="importData">Importar copia</button><input type="file" id="importFile" accept="application/json" class="hidden"></div><div class="right"><input class="input" id="search" placeholder="Buscar en el jardín…" aria-label="Buscar recuerdos"><select class="input" id="filter"><option value="todos">Todos los lugares</option><option value="rosal">Rosales</option><option value="biblioteca">Biblioteca</option><option value="sendero">Senderos</option><option value="fuente">Fuente</option></select></div></div><div class="memory-grid" id="memoryGrid"></div></section>
+
+<section class="section wrap" id="caminos"><div class="section-head"><div class="kicker">Un reino con rincones distintos</div><h2>Los lugares de Mi Rosa</h2><div class="ornament">❧</div><p>Cada espacio tiene una intención. Puedes guardar una imagen, una frase, una historia o una nota sin necesidad de que todo tenga el mismo tono.</p></div><div class="path-grid"><article class="path-card"><div class="path-art">🌹</div><div class="path-copy"><h3>El rosal antiguo</h3><p>Fotografías, flores, personas, pequeños detalles y momentos que merecen quedarse.</p><button class="btn small" data-filter="rosal">Visitar los rosales</button></div></article><article class="path-card"><div class="path-art">📜</div><div class="path-copy"><h3>La biblioteca de piedra</h3><p>Cartas, pensamientos, historias, poemas y palabras que uno desea conservar.</p><button class="btn small" data-filter="biblioteca">Abrir la biblioteca</button></div></article><article class="path-card"><div class="path-art">⛲</div><div class="path-copy"><h3>La fuente del mediodía</h3><p>Momentos cotidianos, canciones, paseos y recuerdos sencillos que dan calma.</p><button class="btn small" data-filter="fuente">Acercarse a la fuente</button></div></article></div></section>
+
+
+<section class="section wrap" id="explorar">
+ <div class="section-head"><div class="kicker">Un mundo por descubrir</div><h2>El mapa del reino</h2><div class="ornament">✧</div><p>Elige un lugar del mapa para visitarlo. Cada rincón puede crecer con nuevas historias, imágenes y juegos.</p></div>
+ <div class="world-shell">
+  <div class="world-map" aria-label="Mapa interactivo del reino">
+   <svg class="world-hills" viewBox="0 0 1100 470" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 170 Q180 45 360 160 T730 130 T1100 150 V470 H0Z" fill="#9fb477"/><path d="M0 275 Q200 170 390 270 T770 245 T1100 280 V470 H0Z" fill="#718d58"/><path d="M0 360 Q220 300 430 360 T850 340 T1100 370 V470 H0Z" fill="#4f7146"/>
+    <path d="M480 470 Q530 370 500 285 Q480 235 555 200 Q610 165 570 110" fill="none" stroke="#dfc99e" stroke-width="30" stroke-linecap="round"/><path d="M480 470 Q530 370 500 285 Q480 235 555 200 Q610 165 570 110" fill="none" stroke="#f2e3bd" stroke-width="3" stroke-dasharray="8 13"/>
+    <g fill="#547744"><circle cx="90" cy="180" r="48"/><circle cx="145" cy="165" r="37"/><circle cx="930" cy="180" r="52"/><circle cx="990" cy="165" r="38"/><circle cx="850" cy="95" r="28"/></g>
+    <g fill="#a84854"><circle cx="90" cy="155" r="9"/><circle cx="140" cy="145" r="8"/><circle cx="930" cy="152" r="9"/><circle cx="985" cy="143" r="8"/></g>
+    <g fill="#f8e7b8" opacity=".85"><circle cx="260" cy="80" r="4"/><circle cx="760" cy="85" r="5"/><circle cx="700" cy="190" r="3"/><circle cx="340" cy="240" r="4"/></g>
+   </svg>
+   <div class="world-path"></div>
+   <button class="world-place" style="left:19%;top:34%" data-world="rosal"><span>🌹</span><small>Jardín de rosas</small></button>
+   <button class="world-place" style="left:50%;top:22%" data-world="castillo"><span>🏰</span><small>Castillo</small></button>
+   <button class="world-place" style="left:79%;top:39%" data-world="establo"><span>🐎</span><small>Establo</small></button>
+   <button class="world-place" style="left:31%;top:73%" data-world="fuente"><span>⛲</span><small>Fuente</small></button>
+   <button class="world-place" style="left:69%;top:75%" data-world="biblioteca"><span>📚</span><small>Biblioteca</small></button>
+   <div class="world-hint">☀️ Toca un lugar para recorrerlo</div>
+  </div>
+  <div class="world-detail" id="worldDetail"><h3>Bienvenidos al reino</h3><p>Los caminos están abiertos. Elige una zona del mapa para descubrir qué puedes hacer allí.</p></div>
+  <div class="game-grid">
+   <article class="game-card"><h3>🃏 Parejas del jardín</h3><p>Encuentra las seis parejas. Un pequeño juego para jugar desde el teléfono o la computadora.</p><div class="game-board" id="memoryGame"></div><div class="game-status" id="memoryStatus">Encuentra las parejas iguales.</div><button class="btn small" id="restartMemory">Mezclar de nuevo</button></article>
+   <article class="game-card"><h3>✨ Luciérnagas del bosque</h3><p>El bosque se llenó de luces. Toca las cinco luciérnagas para reunirlas.</p><div class="firefly-field" id="fireflyField"></div><div class="game-status" id="fireflyStatus">Encontradas: 0 de 5</div><button class="btn small" id="restartFireflies">Volver a buscarlas</button></article>
+   <article class="game-card"><h3>🌱 Cuidar el rosal</h3><p>Riega las cinco flores para que el rosal vuelva a florecer.</p><div class="game-board" id="flowerGame"></div><div class="world-progress"><span id="flowerProgress"></span></div><div class="game-status" id="flowerStatus">Flores cuidadas: 0 de 5</div><button class="btn small" id="restartFlowers">Comenzar otra vez</button></article>
+  </div>
+  <p style="text-align:center;color:#765f46;font-size:.8rem;margin:20px 0 0">Puedes usar los tableros originales en esta pantalla o probar la práctica individual con el jardín.</p>
+ </div>
+</section>
+
+<section class="section wrap" id="carta"><div class="section-head"><div class="kicker">Una dedicatoria</div><h2>Un pequeño mensaje</h2><div class="ornament">❦</div><p>Unas palabras sencillas para acompañar este lugar.</p></div><article class="letter-wrap"><div class="letter-top">Un pliego guardado en el jardín · Diciembre 2026</div><h3 id="dedicationTitle">Para Isabel</h3><div class="letter-content" id="letterContent"></div><div class="letter-sign" id="dedicationSign">Con cariño,</div></article>
+<div class="dedication-editor">
+  <button class="ghost" id="editDedication">Personalizar dedicatoria</button>
+  <form id="dedicationForm" class="form-grid panel" hidden>
+    <label>Título <input class="input" name="title" required maxlength="120"></label>
+    <label>Dedicatoria <textarea class="input" name="text" required rows="7"></textarea></label>
+    <label>Firma <input class="input" name="sign" required maxlength="120"></label>
+    <div class="save-controls"><button class="btn small">Guardar en este dispositivo</button>
+    <button class="ghost" type="button" id="cancelDedication">Cancelar</button></div>
+  </form>
+</div><div class="moon-note"><div class="sun-icon">☀</div><h3>La luz que te deseo</h3><p>Que este jardín te ofrezca un momento tranquilo.</p><small>Un deseo sencillo para acompañar el paseo.</small></div></section>
+
+<section class="section wrap" id="asistente"><div class="section-head"><div class="kicker">Un proyecto para más adelante</div><h2>El archivo de la futura IA personal</h2><div class="ornament">✧</div><p>Esta sección es la semilla de una asistente que algún día podrá consultar reglas y recuerdos. Por ahora es una memoria editable y exportable: todavía no genera respuestas ni se conecta a un modelo de IA.</p></div><div class="ai-panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h3 style="font:600 2rem var(--old);margin:0 0 6px;color:#71413b">Cuaderno de la guardiana</h3><div style="color:#776044;font-size:.85rem">Reglas, contexto y recuerdos que tú decidas conservar.</div></div><span class="ai-status"><i></i> Archivo local · IA aún no conectada</span></div><div class="ai-columns"><div class="ai-box"><h3>Reglas de la asistente</h3><div class="ai-list" id="rulesList"></div><div class="ai-actions"><button class="btn small" id="addRule">＋ Añadir regla</button></div></div><div class="ai-box"><h3>Memoria de contexto</h3><div class="ai-list" id="aiMemoryList"></div><div class="ai-actions"><button class="btn small" id="addAiMemory">＋ Añadir recuerdo</button></div></div></div><div class="ai-actions"><button class="ghost" id="exportAi">Exportar reglas y memoria de IA</button><button class="ghost" id="resetSeed">Restaurar contenido inicial</button></div></div></section>
+
+<section class="section wrap" id="practica-solo">
+<div class="section-head"><div class="kicker">El castillo de Isabel</div><h2>Práctica individual</h2><div class="ornament">♜</div><p>Juega a tu ritmo con los compañeros del jardín.</p></div>
+<div class="extra-games">
+<div class="panel extra-game"><h3>Ajedrez con el gato</h3><p id="soloChessStatus" role="status"></p><div class="extra-board" id="soloChess"></div><button class="btn small" id="soloChessReset">Nueva partida</button><p><small>El gato elige jugadas legales sencillas. Tú llevas las blancas.</small></p></div>
+<div class="panel extra-game"><h3>Tres en raya con el mapache</h3><p id="soloTttStatus" role="status"></p><div class="extra-ttt" id="soloTtt"></div><button class="btn small" id="soloTttReset">Nueva partida</button></div>
+</div></section>
+</main>
+<footer class="footer"><div class="rose-mark">🌹</div><h2>Mi Rosa de Isabel</h2><p>Un jardín para recorrer, jugar y llenarlo de tus propias ideas.</p><small>Aplicación web · Consulta el modo activo en la parte superior.</small></footer>
+
+<div class="modal-backdrop" id="memoryModal"><div class="modal"><button class="close" data-close="memoryModal">×</button><h3 id="memoryModalTitle">Plantar un recuerdo</h3><form id="memoryForm" class="form-grid"><label>Título<input class="input" id="memoryTitle" required maxlength="90" placeholder="Un instante que merece quedarse"></label><label>Palabras<textarea class="input" id="memoryText" required maxlength="2500" placeholder="Escribe la historia, el detalle o lo que quieras conservar…"></textarea></label><label>Lugar<select class="input" id="memoryPlace"><option value="rosal">Rosales</option><option value="biblioteca">Biblioteca</option><option value="sendero">Senderos</option><option value="fuente">Fuente</option></select></label><label>Fotografía (opcional)<input class="input" type="file" id="memoryImage" accept="image/*"></label><img id="imagePreview" class="preview" alt="Vista previa"><div class="modal-actions"><button type="button" class="ghost" data-close="memoryModal">Cancelar</button><button class="btn" type="submit" id="saveMemory">Guardar en Mi Rosa ✿</button></div></form></div></div>
+<div class="modal-backdrop" id="detailModal"><div class="modal"><button class="close" data-close="detailModal">×</button><div id="detailContent"></div><div class="modal-actions"><button class="ghost" id="editMemory">Editar</button><button class="ghost" id="deleteMemory">Eliminar</button><button class="btn" data-close="detailModal">Cerrar</button></div></div></div>
+<div class="modal-backdrop" id="roseModal"><div class="modal"><button class="close" data-close="roseModal">×</button><div id="roseContent"></div><div class="modal-actions"><button class="btn" data-close="roseModal">Volver al jardín</button></div></div></div>
+<div class="modal-backdrop" id="aiModal"><div class="modal"><button class="close" data-close="aiModal">×</button><h3 id="aiModalTitle">Añadir al archivo</h3><form id="aiForm" class="form-grid"><label>Título<input class="input" id="aiTitle" required maxlength="100"></label><label>Contenido<textarea class="input" id="aiText" required maxlength="4000"></textarea></label><input type="hidden" id="aiType"><div class="modal-actions"><button type="button" class="ghost" data-close="aiModal">Cancelar</button><button class="btn" type="submit">Guardar en el cuaderno</button></div></form></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+
+
+
+<section class="section wrap" id="mensajes-extra">
+<div class="section-head"><div class="kicker">El buzón del jardín</div><h2>Mensajes para guardar</h2><div class="ornament">✉</div><p>Una colección de notas de ejemplo para leer, adaptar o guardar entre tus recuerdos.</p></div>
+<div class="panel">
+  <h3>Mensajes de la sala</h3>
+  <div id="messageList" class="message-list" aria-live="polite"></div>
+  <form id="messageForm">
+    <label>Tu mensaje <textarea class="input" id="messageText" required maxlength="2000"></textarea></label>
+    <button class="btn small" id="sendMessage" disabled>Enviar mensaje</button>
+  </form>
+  <p id="messageStatus" role="status"></p>
+</div>
+<div class="extra-notes" id="extraNotes"></div></section>
+<section class="section wrap" id="juegos-extra">
+<div class="section-head"><div class="kicker">La sala de juegos</div><h2>Una partida en el castillo</h2><div class="ornament">♜</div><p>Explora los juegos del castillo. Para jugar contra el jardín, entra en la práctica individual.</p></div>
+<div class="extra-games">
+<div class="panel extra-game"><h3>Ajedrez</h3><p id="chessStatus" role="status"></p><div class="extra-board" id="chessBoard"></div>
+<div class="extra-actions"><button class="btn small" id="chessReset">Nueva partida</button><button class="ghost" id="chessUndo">Deshacer</button></div></div>
+<div class="panel extra-game"><h3>Tres en raya · X y O</h3><p id="tttStatus" role="status"></p><div class="extra-ttt" id="tttBoard"></div>
+<button class="btn small" id="tttReset">Nueva partida</button></div>
+</div></section>
+
+
+
+<section class="section wrap" id="biblioteca-extra">
+<div class="section-head"><div class="kicker">La biblioteca de piedra</div><h2>Libros y poemas</h2><div class="ornament">📚</div><p>Lee pequeños libros de muestra o guarda tus propios textos y archivos PDF.</p></div>
+<div class="panel">
+<form id="bookForm" class="collection-form">
+<label>Título <input id="bookTitle" required maxlength="120"></label>
+<label>Autor o autora <input id="bookAuthor" maxlength="100" placeholder="Opcional"></label>
+<label>Texto <textarea id="bookText" rows="5" placeholder="Escribe o pega un texto"></textarea></label>
+<label>O selecciona un PDF o TXT <input id="bookFile" type="file" accept=".pdf,.txt,application/pdf,text/plain"></label>
+<button class="btn">Guardar libro</button></form>
+<p id="bookStatus" role="status"></p>
+</div>
+<div id="booksGrid" class="collection-grid" style="margin-top:18px"></div>
+<div id="reader" class="panel" hidden style="margin-top:18px"><h3 id="readerTitle"></h3><div id="readerContent"></div><button class="ghost" id="readerClose">Cerrar lectura</button></div>
+</section>
+<section class="section wrap" id="canciones-extra">
+<div class="section-head"><div class="kicker">La sala de música</div><h2>Biblioteca de canciones</h2><div class="ornament">♫</div><p>Guarda audios propios o enlaces a canciones. Prueba también estas melodías originales de muestra.</p></div>
+<div class="panel"><form id="songForm" class="collection-form">
+<label>Título <input id="songTitle" required maxlength="120"></label>
+<label>Enlace a una canción <input id="songUrl" type="url" placeholder="https://"></label>
+<label>O archivo de audio <input id="songFile" type="file" accept="audio/*"></label>
+<button class="btn">Guardar canción</button></form><p id="songStatus" role="status"></p></div>
+<div id="songsGrid" class="collection-grid" style="margin-top:18px"></div>
+<div class="collection-tools"><button class="ghost" id="stopMelody">Detener melodía</button></div>
+</section>
+<section class="section wrap" id="mesa-extra">
+<div class="section-head"><div class="kicker">La mesa del castillo</div><h2>Naipes, dominó y tarot</h2><div class="ornament">♠</div><p>Juegos por turnos para compartir una pantalla. El tarot y los signos se ofrecen como entretenimiento simbólico.</p></div>
+<div class="table-games">
+<div class="panel"><h3>Naipes</h3><p>Baraja francesa de 52 cartas. Reparte cinco cartas a cada persona.</p>
+<button class="btn small" id="dealCards">Repartir</button><p>Mano 1</p><div id="handOne" class="tile-row"></div><p>Mano 2</p><div id="handTwo" class="tile-row"></div><p id="cardStatus" class="game-status" role="status"></p></div>
+<div class="panel"><h3>Dominó</h3><p>Dos personas. Une números iguales y roba cuando no tengas una ficha válida.</p>
+<div class="collection-tools"><button class="btn small" id="domReset">Nueva partida</button><button class="ghost" id="domDraw">Robar o pasar</button></div>
+<p id="domStatus" class="game-status" role="status"></p><div id="domBoard" class="tile-row"></div><div id="domHand" class="tile-row"></div>
+<p><small>Selecciona una ficha. Si cabe en ambos extremos, elige dónde colocarla.</small></p></div>
+<div class="panel"><h3>Tarot y signos</h3><p>Mezcla los arcanos mayores y los doce signos del zodiaco para una lectura creativa.</p>
+<button class="btn small" id="tarotDraw">Mezclar y sacar tres</button><div id="tarotCards" class="tile-row"></div></div>
+</div>
+<div class="panel" style="margin-top:18px"><h3>Copia de la biblioteca</h3><p>Exporta libros y canciones guardados en este navegador para conservarlos o importarlos en otro dispositivo.</p>
+<div class="collection-tools"><button class="ghost" id="collectionExport">Exportar copia</button><label class="ghost" for="collectionImport">Importar copia</label><input id="collectionImport" type="file" accept=".json" hidden></div><p id="copyStatus" role="status"></p></div>
+</section>
+
+
+<section class="section wrap" id="copias">
+  <div class="panel">
+    <h3>Copias y aplicación</h3>
+    <p>Guarda una copia de tus recuerdos, biblioteca, canciones y partidas. Cada dispositivo conserva sus propios datos.</p>
+    <div class="save-controls">
+      <button class="btn small" id="archiveExport">Exportar todo</button>
+      <label class="ghost file-label" for="archiveImport">Importar copia</label>
+      <input type="file" id="archiveImport" accept=".json,application/json" hidden>
+      <button class="ghost" id="installApp">Instalar Mi Rosa</button>
+    </div>
+    <p id="archiveStatus" role="status"></p>
+    <p id="installStatus" role="status">En iPhone, abre en Safari y elige Compartir → Añadir a pantalla de inicio.</p>
+  </div>
+</section>
+<aside id="rosaPets" aria-label="Mascotas del jardín">
+<span class="petBubble" id="petBubble" role="status" aria-live="polite" hidden></span>
+<button class="pet cat" type="button" aria-label="Gato negro, guardián del jardín" title="Gato negro · Guardián">
+<svg viewBox="0 0 40 40" aria-hidden="true" shape-rendering="crispEdges">
+<g class="sprite">
+<path fill="#17151b" d="M27 29h6v-3h3v-8h-3v-3h-4v3h3v7h-5z"/>
+<path fill="#38313c" d="M29 29h4v-4h2v-6h-2v6h-4z"/>
+<path fill="#17151b" d="M12 22h13v3h3v6h2v5h-3v2h-7v-2h-3v2h-8v-3H7v-5h3v-5h2z"/>
+<path fill="#2d2932" d="M13 24h11v3h3v6h-3v3h-3v-3h-5v3h-5v-3H9v-3h3z"/>
+<path fill="#47404a" d="M13 26h3v6h-3zM19 27h3v5h-3z"/>
+<path fill="#17151b" d="M6 7h3v3h3v2h10v-2h3V7h4v9h2v7h-3v3h-5v2H12v-2H8v-3H5v-7h1z"/>
+<path fill="#302b34" d="M8 10h2v3h3v2h10v-2h3v-3h1v7h2v5h-3v2h-4v2h-9v-2H9v-3H7v-4h1z"/>
+<path fill="#66505b" d="M8 11h2v3h2v2H8zM24 14h2v-3h1v5h-3z"/>
+<path fill="#45404a" d="M10 17h4v2h-4zM17 14h5v2h-5zM23 21h4v2h-4z"/>
+<g class="eyes"><path fill="#f6bf58" d="M9 19h5v3h-3v-1H9zM22 19h5v2h-2v1h-3z"/><path fill="#17151b" d="M12 19h1v3h-1zM24 19h1v3h-1z"/></g>
+<path fill="#a67670" d="M16 22h4v2h-2v1h-1v-1h-1z"/>
+<path fill="#91374a" d="M12 26h12v2H12z"/><path fill="#e6b75c" d="M17 27h3v3h-3z"/>
+</g></svg></button>
+<button class="pet raccoon" type="button" aria-label="Mapache, compañero de Isabel" title="Mapache · Isabel">
+<svg viewBox="0 0 40 40" aria-hidden="true" shape-rendering="crispEdges">
+<g class="sprite">
+<path fill="#292126" d="M25 29h4v-3h3v-2h4v2h3v4h-2v3h-4v2h-8z"/>
+<path fill="#9e806b" d="M27 30h4v-3h3v-1h2v2h1v3h-3v2h-5v1h-2z"/>
+<path fill="#51403b" d="M30 28h3v5h-3zM35 27h2v4h-2z"/>
+<path fill="#292126" d="M12 23h13v3h3v6h2v4h-4v2h-6v-2h-3v2h-7v-3H8v-5h2v-4h2z"/>
+<path fill="#a78b77" d="M13 25h10v2h3v5h2v3h-5v2h-2v-4h-5v3h-5v-3h-1v-3h3z"/>
+<path fill="#d4b899" d="M15 27h7v2h2v4H13v-3h2z"/>
+<path fill="#292126" d="M7 9h5v3h3v-2h8v2h3V9h5v7h2v7h-3v3h-5v2H13v-2H8v-3H5v-7h2z"/>
+<path fill="#a98d78" d="M8 11h3v4h4v-2h8v2h4v-4h3v6h1v5h-3v3h-5v2h-9v-2H9v-3H7v-5h1z"/>
+<path fill="#dfc4a3" d="M11 16h5v-2h7v2h5v6h-3v3h-4v2h-5v-2h-5v-3H9v-4h2z"/>
+<path fill="#4d3936" d="M8 17h5v-1h4v2h5v-2h5v1h3v4h-4v2h-4v-3h-5v3h-5v-2H8z"/>
+<g class="eyes"><path fill="#f3c572" d="M12 18h3v3h-3zM24 18h3v3h-3z"/><path fill="#292126" d="M13 18h1v3h-1zM25 18h1v3h-1z"/></g>
+<path fill="#292126" d="M17 22h5v2h-2v1h-1v-1h-2z"/>
+<path fill="#765348" d="M9 12h2v3H9zM28 12h2v3h-2z"/>
+</g></svg></button>
+<button class="petToggle" type="button" aria-label="Ocultar mascotas" title="Ocultar mascotas">−</button>
+</aside>
+<script src="./vendor-supabase.js"></script>
+<script type="module" src="./src-main.js"></script>
+</body></html>
