@@ -8,7 +8,7 @@ export async function renderMessages(){
   await openDB();
   const items=(await getAll('memories')).filter(x=>x.type==='message').sort((a,b)=>a.createdAt-b.createdAt);
   list.replaceChildren();
-  if(!items.length){const p=document.createElement('p');p.textContent='Aún no hay mensajes.';list.append(p);return}
+  if(!items.length){const p=document.createElement('p');p.textContent='El buzón está abierto. Puedes dejar una nota para otro día cuando te apetezca.';list.append(p);return}
   for(const item of items){
     const card=document.createElement('article');card.className='message-card';
     const label=document.createElement('small');

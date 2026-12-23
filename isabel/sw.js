@@ -1,4 +1,4 @@
-const CACHE='mi-rosa-compartida-'+self.registration.scope+'-v1798053333869';
+const CACHE='mi-rosa-compartida-'+self.registration.scope+'-v1798060420391';
 const FILES=[
   "./",
   "./index.html",

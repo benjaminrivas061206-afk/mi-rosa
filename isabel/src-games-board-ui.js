@@ -5,6 +5,7 @@ import {renderMemories,toast} from './src-content-ui.js';
 import {addSaveControls} from './src-games-save-controls.js';
 import {gameSync} from './src-shared-game-sync.js';
 import {getShared} from './src-shared-runtime.js';
+import {EXTRA_NOTES} from './src-content-seeds.js';
 const el=id=>document.getElementById(id);
 let chess=initial(),selected=null,history=[];
 function chessRender(){
@@ -55,17 +56,7 @@ addSaveControls(el('chessUndo'),'chess',()=>chess,s=>{chess=s;selected=null;hist
 addSaveControls(el('tttReset'),'ttt',()=>ttt,s=>{ttt=s;tttRender()});
 void gameSync.watch('chess',chess,s=>{chess=s;selected=null;history=[];chessRender()});
 void gameSync.watch('ttt',ttt,s=>{ttt=s;tttRender()});
-const notes=[
-  ['Una tarde de jardín','Hoy dejo aquí una rosa para recordar que los días tranquilos también tienen su encanto.','rosal'],
-  ['La próxima película','Queda pendiente elegir una película y preparar algo rico para acompañarla.','sendero'],
-  ['Una canción para el camino','Guarda aquí el título de esa canción que te gustaría escuchar durante un paseo.','biblioteca'],
-  ['Un desayuno sin prisa','Una mesa sencilla, café y tiempo para conversar. Una idea para algún día.','fuente'],
-  ['Carta desde la biblioteca','Me gustaría que este rincón se llenara de historias escritas por ambos. Cada página puede empezar con una frase.','biblioteca'],
-  ['Un paseo pendiente','Podemos elegir un camino nuevo, descubrir sus detalles y guardar una fotografía del recorrido.','sendero'],
-  ['La rosa de hoy','Un pequeño mensaje para desearte un día amable y un momento para hacer algo que disfrutes.','rosal'],
-  ['Una partida en el castillo','Cuando tengamos un rato libre, podemos jugar ajedrez o tres en raya y dejar el resultado en el diario.','fuente']
-];
-for(const [title,text,place] of notes){
+for(const {title,text,place} of EXTRA_NOTES){
   const card=document.createElement('div');card.className='parchment extra-note';
   const h=document.createElement('h3'),p=document.createElement('p'),b=document.createElement('button');
   h.textContent=title;p.textContent=text;b.className='btn small';b.textContent='Guardar en recuerdos';

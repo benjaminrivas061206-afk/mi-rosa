@@ -13,6 +13,13 @@ button:focus-visible,a:focus-visible,.file-label:focus-visible{outline:3px solid
   button:not(.rose-point):not(.firefly):not(.extra-board button){min-height:44px}
   .nav button,.file-label{min-height:44px}
 }
+
+.flower-care{flex:1 1 125px;max-width:185px;display:grid;justify-items:center;gap:6px;padding:12px 9px;border:1px solid #cfb47c;border-radius:14px;background:#fff4db;text-align:center}
+.flower-care strong{font:600 1rem var(--old);color:#684b39}
+.flower-care p{margin:0;color:#76604b;font-size:.88rem;line-height:1.45}
+.flower-care .water-flower{min-width:48px;min-height:48px;border:1px solid var(--flower-color,#a84758);color:var(--flower-color,#a84758);touch-action:manipulation}
+.flower-care .flower-blessing{color:#526a48;line-height:1.45}
+.letter-sign{white-space:pre-line}
 @media(max-width:650px){
   .topbar{padding:8px 12px;gap:5px}
   .nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:3px;scrollbar-width:thin}

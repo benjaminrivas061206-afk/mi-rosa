@@ -1,4 +1,5 @@
 import {getShared} from './src-shared-runtime.js';
+import {DEDICATION_SIGN} from './src-content-seeds.js';
 const key='mi-rosa-isabel-dedication-v1';
 let sharedValue=null;
 export async function initDedication(){
@@ -29,7 +30,7 @@ document.getElementById('editDedication').onclick=()=>{
   const value=getDedication();
   form.elements.title.value=value?.title||document.getElementById('dedicationTitle').textContent;
   form.elements.text.value=value?.text||[...document.querySelectorAll('#letterContent p')].map(p=>p.textContent).join('\n\n');
-  form.elements.sign.value=value?.sign||document.getElementById('dedicationSign').innerText.replace(/\n/g,' ');
+  form.elements.sign.value=value?.sign||DEDICATION_SIGN;
   form.hidden=false;
 };
 form.onsubmit=async e=>{

@@ -1,14 +1,8 @@
 import {openCollection,list,saveItem,removeItem} from './src-storage-collection.js';
+import {STARTER_BOOKS} from './src-content-seeds.js';
 const by=id=>document.getElementById(id);
 let books=[],songs=[],readerUrl=null,playing=null,ctx=null,oscillators=[];
 let editingBook=null,editingSong=null;
-const starterBooks=[
-  {id:'b1',title:'El jardín al mediodía',author:'Relato original de muestra',text:'En el patio del castillo, la fuente guardaba un reflejo distinto cada hora. Una mañana, la jardinera encontró una rosa que crecía entre las piedras del camino.\n\nLa dejó allí y puso a su lado una pequeña señal. Desde entonces, quienes cruzaban el patio se detenían un instante antes de seguir.'},
-  {id:'b2',title:'El mapa de las luciérnagas',author:'Relato original de muestra',text:'El bosque tenía tantos senderos que nadie había terminado de contarlos. Al caer la tarde, las luciérnagas dibujaban una ruta sobre las hojas.\n\nDos viajeros siguieron su luz hasta una biblioteca escondida. En el último estante encontraron un cuaderno vacío y decidieron escribir juntos su primera página.'},
-  {id:'p1',title:'Rosa de piedra',author:'Poema original de muestra',text:'Sobre la piedra dormía la rosa,\nla luz le prestaba su voz.\nPasó la brisa, lenta y curiosa,\ny el patio guardó su color.'},
-  {id:'p2',title:'La fuente',author:'Poema original de muestra',text:'Cae el agua en círculos pequeños,\nla tarde se queda a escuchar.\nEntre las hojas y los sueños\nhay tiempo para descansar.'},
-  {id:'p3',title:'Sendero',author:'Poema original de muestra',text:'Un paso, una sombra, un camino,\nun árbol que aprende a crecer.\nEn cada recodo del destino\nqueda algo nuevo por leer.'}
-];
 const id=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 function button(label,fn){const b=document.createElement('button');b.className='ghost';b.textContent=label;b.onclick=fn;return b}
 function sortControl(gridId){
@@ -45,7 +39,7 @@ async function readBook(b){
 }
 function renderBooks(){
   const grid=by('booksGrid');grid.replaceChildren();
-  for(const b of [...starterBooks,...ordered(books,bookSort)]){
+  for(const b of ordered([...STARTER_BOOKS,...books],bookSort)){
     const d=card(b.title,b.author||'Libro personal');d.append(button('Leer',()=>readBook(b)));
     if(!b.id.startsWith('b')&&!b.id.startsWith('p')||books.includes(b)){
       if(books.includes(b))d.append(button('Editar',()=>{
