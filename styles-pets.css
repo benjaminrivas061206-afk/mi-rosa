@@ -1,0 +1,20 @@
+
+#rosaPets{position:fixed;right:14px;bottom:14px;z-index:950;display:flex;align-items:end;gap:5px;padding:5px;user-select:none;pointer-events:none;font-family:var(--sans,Arial,sans-serif)}
+#rosaPets .pet{position:relative;border:0;background:transparent;padding:0;width:78px;height:82px;cursor:grab;pointer-events:auto;touch-action:none;box-shadow:none}
+#rosaPets .pet:active{cursor:grabbing}
+#rosaPets svg{width:100%;height:100%;overflow:visible;image-rendering:pixelated;filter:drop-shadow(0 3px 1px #42312155)}
+#rosaPets .sprite{transform-origin:50% 90%;animation:rosaBreathe 3.6s ease-in-out infinite}
+#rosaPets .raccoon .sprite{animation-delay:-1.7s}
+#rosaPets .eyes{animation:rosaBlink 5s steps(1,end) infinite;transform-origin:center;transform-box:fill-box}
+#rosaPets .react .sprite{animation:rosaHop .65s steps(5,end) 2}
+#rosaPets .sleep .sprite{animation:rosaBreathe 5s ease-in-out infinite}
+#rosaPets .petBubble{position:absolute;bottom:86px;right:0;width:max-content;max-width:min(210px,65vw);border:1px solid #b28c55;background:#fff3da;color:#583b2b;box-shadow:0 4px 12px #6e4b3033;border-radius:12px;padding:9px 12px;font:14px/1.4 var(--sans,Arial,sans-serif);pointer-events:none}
+#rosaPets .petBubble[hidden]{display:none}
+#rosaPets .petToggle{pointer-events:auto;border:1px solid #b99a6a;background:#fff1d7;color:#67452f;border-radius:50%;width:30px;height:30px;padding:0;font-size:16px;cursor:pointer}
+#rosaPets .pet:focus-visible,#rosaPets .petToggle:focus-visible{outline:2px solid #9b4654;outline-offset:2px}
+#rosaPets .pet[hidden]{display:none}
+@keyframes rosaBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes rosaBlink{0%,92%,96%,100%{opacity:1}94%{opacity:0}}
+@keyframes rosaHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-9px)}70%{transform:translateY(-3px)}}
+@media(max-width:600px){#rosaPets{right:6px;bottom:6px}#rosaPets .pet{width:56px;height:60px}#rosaPets .petBubble{bottom:64px}}
+@media(prefers-reduced-motion:reduce){#rosaPets .sprite,#rosaPets .eyes{animation:none!important}}
