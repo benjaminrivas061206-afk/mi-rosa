@@ -10,79 +10,131 @@ export const ROSES=[
     "x": 16,
     "y": 39,
     "icon": "🌹",
-    "title": "Bienvenida al jardín",
-    "text": "Puedes recorrer este lugar a tu modo, sin prisa."
+    "title": "Una canción llamada Isabel",
+    "text": "Me mostraste un fragmento de «Isabel», de Luis Miguel. Después la busqué por curiosidad y la guardo aquí como un recuerdo musical desde mi lado."
   },
   {
     "id": "r2",
     "x": 31,
     "y": 64,
     "icon": "🌹",
-    "title": "Un rato tranquilo",
-    "text": "La fuente y los rosales ofrecen un rincón para hacer una pausa."
+    "title": "Película y fresas",
+    "text": "Recuerdo una tarde en que compartimos una película y llevé fresas. Fue un momento sencillo que quise guardar, sin suponer qué significó para ti."
   },
   {
     "id": "r3",
     "x": 47,
     "y": 36,
     "icon": "🌹",
-    "title": "Una página abierta",
-    "text": "Un cuento puede llevarte a otro camino."
+    "title": "Música para acompañar",
+    "text": "Sé que te gusta escuchar música. También recuerdo un baile que compartimos; aquí puedes añadir las canciones que tú elijas."
   },
   {
     "id": "r4",
     "x": 63,
     "y": 66,
     "icon": "🌹",
-    "title": "Luz en el patio",
-    "text": "El sol de mediodía cae despacio sobre las piedras."
+    "title": "Firmeza y ternura",
+    "text": "A mí me gusta la mezcla de firmeza y ternura que descubro en ti. Es una impresión mía, y esta rosa la deja aquí con cariño."
   },
   {
     "id": "r5",
     "x": 82,
     "y": 39,
     "icon": "🌹",
-    "title": "Flores nuevas",
-    "text": "El jardín admite colores y formas distintas."
+    "title": "Los detalles cotidianos",
+    "text": "En mis recuerdos caben una conversación, algo rico en la mesa y los gestos pequeños. No hace falta una gran ocasión para guardar un buen momento."
   },
   {
     "id": "r6",
     "x": 24,
     "y": 83,
     "icon": "🌹",
-    "title": "Sendero de luz",
-    "text": "Las luciérnagas señalan apenas el siguiente tramo."
+    "title": "Una pausa tranquila",
+    "text": "Hay un rincón tranquilo entre la fuente y los rosales. Puedes detenerte, seguir de largo o volver cuando te apetezca."
   },
   {
     "id": "r7",
     "x": 50,
     "y": 82,
     "icon": "🌹",
-    "title": "Un juego listo",
-    "text": "El castillo guarda un tablero para cuando te apetezca jugar."
+    "title": "Sin tener que demostrar",
+    "text": "El jardín no te pide que seas perfecta ni que termines nada. Puedes cambiarlo, recorrerlo a tu modo o dejarlo como está."
   },
   {
     "id": "r8",
     "x": 73,
     "y": 83,
     "icon": "🌹",
-    "title": "Un lugar propio",
-    "text": "Puedes guardar una idea o dejar el espacio en blanco."
+    "title": "La rosa y sus espinas",
+    "text": "Las rosas también tienen espinas. En este jardín basta con acercarse con calma; nadie tiene que hacerse daño para disfrutar una flor."
   },
   {
     "id": "r9",
     "x": 50,
     "y": 17,
     "icon": "🌹",
-    "title": "Sin prisa",
-    "text": "No hace falta recorrerlo todo para disfrutar el paseo."
+    "title": "Un deseo amable",
+    "text": "Ojalá encuentres aquí una canción, una historia o un momento agradable. Puedes volver cuando te apetezca; el jardín no espera respuesta."
   }
 ];
 export const LETTER=[
-  "Este jardín queda abierto para recorrerlo a tu manera. Puedes leer, jugar o guardar tus propias ideas."
+  "Isabel, preparé este pequeño mundo pensando en ti. Quise reunir rosas, castillo, biblioteca, música y juegos, y dejar también espacios abiertos para que puedas completarlo a tu manera.",
+  "Me acuerdo de cuando me mostraste un fragmento de «Isabel», de Luis Miguel, y de aquella tarde en que compartimos una película y llevé fresas. Son recuerdos desde mi perspectiva; no doy por hecho qué pensaste ni qué significaron para ti.",
+  "También recuerdo un baile compartido y sé que te gusta escuchar música. No escogí canciones por ti: dejé sitio para que guardes las que quieras.",
+  "El mapache te acompaña y el gato negro cuida los rosales. Puedes leer, jugar, cambiar las flores, añadir libros, fotos o audios, o simplemente mirar. No hace falta recorrerlo todo ni responder."
 ];
-export const DEDICATION_SIGN="Con cariño,";
-export const SEED_MEMORIES=[];
+export const DEDICATION_SIGN="Con cariño,\nTu Papita sin sal";
+export const SEED_MEMORIES=[
+  {
+    "id": "seed-song",
+    "title": "Una canción llamada Isabel",
+    "text": "Me mostraste un fragmento de «Isabel», de Luis Miguel. Después la busqué por curiosidad y la guardo como un recuerdo musical desde mi lado.",
+    "place": "fuente",
+    "emoji": "🎼",
+    "date": "Un recuerdo musical"
+  },
+  {
+    "id": "seed-strawberries",
+    "title": "Una tarde de película y fresas",
+    "text": "Hubo una tarde en que compartimos una película y llevé fresas. La recuerdo como un momento sencillo y cotidiano.",
+    "place": "sendero",
+    "emoji": "🍓",
+    "date": "Un momento cotidiano"
+  },
+  {
+    "id": "seed-music",
+    "title": "La música como compañía",
+    "text": "Sé que te gusta escuchar música. Este rincón queda abierto para las canciones que tú quieras guardar; no escogí ninguna por ti.",
+    "place": "biblioteca",
+    "emoji": "🎶",
+    "date": "Una idea para el jardín"
+  },
+  {
+    "id": "seed-character",
+    "title": "Firmeza y dulzura",
+    "text": "A mí me gusta la firmeza y la ternura que descubro en ti. Es una impresión mía, no una definición de quién eres.",
+    "place": "rosal",
+    "emoji": "🌹",
+    "date": "Una mirada desde mi lado"
+  },
+  {
+    "id": "seed-small",
+    "title": "Los gestos pequeños",
+    "text": "En mis recuerdos caben conversaciones, algo rico en la mesa y detalles cotidianos. A veces lo sencillo también merece guardarse.",
+    "place": "sendero",
+    "emoji": "☕",
+    "date": "Pequeñas cosas"
+  },
+  {
+    "id": "seed-welcome",
+    "title": "Una página por escribir",
+    "text": "Puedes guardar aquí una historia, una foto o una idea cuando quieras. También puede esperar en blanco.",
+    "place": "biblioteca",
+    "emoji": "📜",
+    "date": "Sin prisa"
+  }
+];
 export const SEED_RULES=[
   {
     "id": "rule1",
@@ -105,7 +157,28 @@ export const SEED_RULES=[
     "text": "Las fotografías, notas y recuerdos pertenecen a quien los añade. Permitir guardar una copia y borrar lo que ya no se quiera conservar."
   }
 ];
-export const SEED_AI=[];
+export const SEED_AI=[
+  {
+    "id": "ai1",
+    "title": "La idea del jardín",
+    "text": "Un lugar tranquilo con cuentos, juegos, flores y páginas que cada visitante puede cambiar o dejar en blanco."
+  },
+  {
+    "id": "ai2",
+    "title": "La música",
+    "text": "A Isabel le gusta escuchar música. Quien preparó el jardín recuerda que ella le mostró un fragmento de «Isabel», de Luis Miguel; no se afirma que sea su canción favorita."
+  },
+  {
+    "id": "ai3",
+    "title": "La película y las fresas",
+    "text": "Quien preparó el jardín recuerda, desde su perspectiva, una tarde en que compartieron una película y llevó fresas. No se atribuye a Isabel una emoción o interpretación sobre ese momento."
+  },
+  {
+    "id": "ai4",
+    "title": "Ficción y recuerdos",
+    "text": "Los cuentos de la biblioteca son originales y ficticios. Los recuerdos personales deben describirse desde quien los comparte, sin añadir fechas ni detalles no confirmados."
+  }
+];
 export const STARTER_BOOKS=[
   {
     "id": "b1",
@@ -248,43 +321,43 @@ export const GARDEN_FLOWERS=[
 ];
 export const EXTRA_NOTES=[
   {
-    "title": "Una pausa en el rosal",
-    "text": "Puedes pasar un momento mirando las flores o seguir el camino. No hay una ruta obligatoria.",
+    "title": "Una risa compartida",
+    "text": "Me gusta recordar las risas que aparecen en medio de una conversación. Puedes guardar aquí la que tú quieras recordar.",
     "place": "rosal"
   },
   {
-    "title": "Un capítulo nuevo",
-    "text": "Elige un cuento de la biblioteca o guarda una historia propia cuando encuentres las palabras.",
-    "place": "biblioteca"
-  },
-  {
-    "title": "Una canción para después",
-    "text": "Si te apetece, anota aquí el título de una canción que quieras volver a escuchar.",
-    "place": "biblioteca"
-  },
-  {
-    "title": "El mapa incompleto",
-    "text": "Queda un sendero sin nombre en el mapa. Puedes imaginar adónde lleva o dejarlo sin marcar.",
+    "title": "La charla de la mesa",
+    "text": "A veces una conversación y algo sencillo para compartir bastan para dar forma a una tarde. Lo cotidiano también puede quedarse en la memoria.",
     "place": "sendero"
   },
   {
-    "title": "Un reto del castillo",
-    "text": "El tablero está listo para una partida. Puedes empezar otra cuando quieras.",
-    "place": "fuente"
+    "title": "Música sin lista elegida",
+    "text": "Sé que te gusta escuchar música. El espacio para tus canciones queda abierto, sin poner una lista que no hayas escogido.",
+    "place": "biblioteca"
   },
   {
-    "title": "El jardín a tu modo",
-    "text": "Puedes cambiar un mensaje, plantar una idea nueva o dejar cada flor donde está.",
+    "title": "Una impresión cariñosa",
+    "text": "A mí me gusta la firmeza y la ternura que descubro en ti. Esta nota comparte una mirada mía, sin pretender definirte.",
     "place": "rosal"
   },
   {
-    "title": "Luciérnagas al anochecer",
-    "text": "Toca las luces del bosque para encontrarlas. Cada visita comienza de nuevo.",
+    "title": "Un momento de calma",
+    "text": "La fuente y los rosales ofrecen un rincón para detenerse un momento, seguir el camino o volver otro día.",
+    "place": "fuente"
+  },
+  {
+    "title": "Un gesto pequeño",
+    "text": "En mis recuerdos caben conversaciones y detalles cotidianos. Cualquiera puede quedarse aquí sin necesitar una fecha especial.",
     "place": "sendero"
   },
   {
-    "title": "Una nota para otro día",
-    "text": "Una frase, una foto o un recuerdo pequeño pueden esperar aquí el tiempo que quieras.",
+    "title": "Un deseo amable",
+    "text": "Ojalá el día te regale una canción agradable, una historia interesante o un rato tranquilo.",
     "place": "fuente"
+  },
+  {
+    "title": "Una página libre",
+    "text": "Este espacio puede quedarse vacío o recibir una idea cuando quieras.",
+    "place": "biblioteca"
   }
 ];
